@@ -1,0 +1,27 @@
+{
+  "extensions": [
+    "~/.pi/agent/extensions/agentmemory",
+    "!**/agy-pi/**",
+    "!**/9router-pi/**",
+    "!**/claude-code-pi/**",
+    "!**/cursor-pi/**",
+    "!**/grok-pi/**",
+    "!**/opencode-pi/**",
+    "!**/cache-warm/**"
+  ],
+  "packages": [
+    "git:github.com/shitianfang/jev-use@541c86caabf1eeb0af929256649d460f2708cb42",
+    "/Users/theduy/.pi/agent/local-packages/pi-subagents-0.19.0-patched",
+    "npm:@tian.zuo/pi-devin-acp"
+  ],
+  "lastChangelogVersion": "1.0.4",
+  "theme": "dark",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.5",
+  "defaultThinkingLevel": "medium",
+  "cacheWarming": "off",
+  "quietStartup": "header",
+  "defaultTools": [
+    "+codemode"
+  ]
+}

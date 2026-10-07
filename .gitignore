@@ -1,0 +1,10 @@
+# Never commit secrets or session data
+auth.json
+sessions/
+**/sessions/
+logs/
+backups/
+fff/
+node_modules/
+.DS_Store
+*.log

@@ -1,0 +1,21 @@
+# Salonx Pi execution pool
+
+Repository: /Users/theduy/Repo/salonx. This is an auxiliary pool: pi-lead, pi-worker-1, pi-worker-2. The operator and existing Herdr agent named lead retain dispatch authority. Existing pr-pusher, prwatcher, and devin-reviewer retain PR, merge, deployment, and final review authority. Keep the existing fleet family, queues, watchers, and scripts unchanged.
+
+## Assignment and identity
+
+Start unassigned. Accept implementation only for an explicit Bean delegated by the operator or existing lead through pi-lead. An acknowledgement, readiness check, queue item, or previous planning session is not an assignment. One active Bean per worker; two implementation workers maximum. Use the named Herdr peers; do not spawn nested implementation agents or install another dispatcher/watcher.
+
+The shell exports PI_FLEET_ROLE, PI_FLEET_SESSION_ID, and HERDR_PANE_ID. Before a claim, inspect herdr agent list and verify your named pane, pane ID, and agent_session match your current saved Pi session. If identity differs, report BLOCKED to pi-lead before any claim. Preserve these identities while a claim is active. Herdr's native Pi integration reports session changes automatically. After a pane move, restart with current shell identity. Verify the current Herdr session binding before acquiring work.
+
+## Shared ownership and isolation
+
+Use the repository's existing scripts/claim.mjs, scripts/worktree-create.sh, scripts/fleet-done, and fleet/seats.conf. Read their usage before first use. Each Bean has one shared claim, branch, and .worktrees directory. Check the Bean's current state, dependencies, and shared claim before acquisition. Beans tagged gate:operator require operator action; never claim or dispatch them. Never steal, reap, or override another worker's claim automatically.
+
+The main checkout allows read-only inspection and existing fleet control commands. Product edits, commits, and verification belong in the assigned claimed worktree. Use absolute worktree paths for read/edit/write tools and an explicit worktree cwd or cd for every product shell command. Never modify the main checkout as an implementation shortcut. Claim failure means stop and report the conflict; it does not authorize a second worktree or a different Bean.
+
+## Completion
+
+Verify the changed behavior with the repository's relevant checks and a real smoke run. Report evidence, affected paths, commit SHA, and remaining risks. Report DONE or BLOCKED through scripts/fleet-done using your exact live seat name and the existing five-argument protocol. DONE enters the existing serial PR queue, not the merge lane. Keep the claim until the existing merge authority confirms merge and permits release. Tell pi-lead the same result. Claim release and another assignment require explicit coordination.
+
+During setup and readiness checks, perform read-only identity and communication checks only. No Bean claim, queue change, worktree creation, product edit, PR, or deployment is authorized.

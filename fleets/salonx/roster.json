@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "nativeIntegration": "/Users/theduy/.pi/agent/extensions/herdr-agent-state.ts",
+  "repository": "/Users/theduy/Repo/salonx",
+  "workspaceId": "w1Q",
+  "workspaceLabel": "salonx - PI EXECUTION",
+  "tabId": "w1Q:t1",
+  "dispatchAuthority": "lead",
+  "piCoordinator": "pi-lead",
+  "prAuthority": "pr-pusher",
+  "reviewAuthority": "devin-reviewer",
+  "mergeWatcher": "prwatcher",
+  "maxImplementationWorkers": 2,
+  "planningArchives": [
+    {
+      "previousPaneId": "w1G:pG",
+      "path": "/Users/theduy/.pi/pi-execution-backup.dhDti3/planning-w1G-pG.jsonl"
+    },
+    {
+      "previousPaneId": "w1G:pJ",
+      "path": "/Users/theduy/.pi/pi-execution-backup.dhDti3/planning-w1G-pJ.jsonl"
+    }
+  ],
+  "roles": [
+    {
+      "name": "pi-lead",
+      "paneId": "w1Q:p1",
+      "sessionId": "7c94d457-be07-4a24-88d7-cf6d335781be",
+      "sessionPath": "/Users/theduy/.pi/fleets/salonx/sessions/2026-10-04T04-07-02-226Z_7c94d457-be07-4a24-88d7-cf6d335781be.jsonl",
+      "environment": {
+        "HERDR_WORKSPACE_ID": "w1Q",
+        "HERDR_TAB_ID": "w1Q:t1",
+        "HERDR_PANE_ID": "w1Q:p1",
+        "PI_FLEET_ROLE": "pi-lead",
+        "PI_FLEET_SESSION_ID": "7c94d457-be07-4a24-88d7-cf6d335781be"
+      },
+      "args": [
+        "--offline",
+        "--provider",
+        "openai-codex",
+        "--model",
+        "gpt-6.1-sol",
+        "--thinking",
+        "medium",
+        "--name",
+        "pi-lead",
+        "--session-id",
+        "7c94d457-be07-4a24-88d7-cf6d335781be",
+        "--session-dir",
+        "/Users/theduy/.pi/fleets/salonx/sessions",
+        "--append-system-prompt",
+        "/Users/theduy/.pi/fleets/salonx/common.txt",
+        "--append-system-prompt",
+        "/Users/theduy/.pi/fleets/salonx/lead.txt",
+        "--exclude-tools",
+        "Agent,SubagentWorkflow,get_subagent_result,steer_subagent"
+      ]
+    },
+    {
+      "name": "pi-worker-1",
+      "paneId": "w1Q:p2",
+      "sessionId": "663bca77-e0de-4cf8-b2d0-812f15553a1f",
+      "sessionPath": "/Users/theduy/.pi/fleets/salonx/sessions/2026-10-04T04-07-02-347Z_663bca77-e0de-4cf8-b2d0-812f15553a1f.jsonl",
+      "environment": {
+        "HERDR_WORKSPACE_ID": "w1Q",
+        "HERDR_TAB_ID": "w1Q:t1",
+        "HERDR_PANE_ID": "w1Q:p2",
+        "PI_FLEET_ROLE": "pi-worker-1",
+        "PI_FLEET_SESSION_ID": "663bca77-e0de-4cf8-b2d0-812f15553a1f"
+      },
+      "args": [
+        "--offline",
+        "--provider",
+        "openai-codex",
+        "--model",
+        "gpt-6.1-sol",
+        "--thinking",
+        "medium",
+        "--name",
+        "pi-worker-1",
+        "--session-id",
+        "663bca77-e0de-4cf8-b2d0-812f15553a1f",
+        "--session-dir",
+        "/Users/theduy/.pi/fleets/salonx/sessions",
+        "--append-system-prompt",
+        "/Users/theduy/.pi/fleets/salonx/common.txt",
+        "--append-system-prompt",
+        "/Users/theduy/.pi/fleets/salonx/worker.txt",
+        "--exclude-tools",
+        "Agent,SubagentWorkflow,get_subagent_result,steer_subagent"
+      ]
+    },
+    {
+      "name": "pi-worker-2",
+      "paneId": "w1Q:p3",
+      "sessionId": "1c572c0d-017e-4160-978c-8243028b87b0",
+      "sessionPath": "/Users/theduy/.pi/fleets/salonx/sessions/2026-10-04T04-07-02-410Z_1c572c0d-017e-4160-978c-8243028b87b0.jsonl",
+      "environment": {
+        "HERDR_WORKSPACE_ID": "w1Q",
+        "HERDR_TAB_ID": "w1Q:t1",
+        "HERDR_PANE_ID": "w1Q:p3",
+        "PI_FLEET_ROLE": "pi-worker-2",
+        "PI_FLEET_SESSION_ID": "1c572c0d-017e-4160-978c-8243028b87b0"
+      },
+      "args": [
+        "--offline",
+        "--provider",
+        "openai-codex",
+        "--model",
+        "gpt-6.1-sol",
+        "--thinking",
+        "medium",
+        "--name",
+        "pi-worker-2",
+        "--session-id",
+        "1c572c0d-017e-4160-978c-8243028b87b0",
+        "--session-dir",
+        "/Users/theduy/.pi/fleets/salonx/sessions",
+        "--append-system-prompt",
+        "/Users/theduy/.pi/fleets/salonx/common.txt",
+        "--append-system-prompt",
+        "/Users/theduy/.pi/fleets/salonx/worker.txt",
+        "--exclude-tools",
+        "Agent,SubagentWorkflow,get_subagent_result,steer_subagent"
+      ]
+    }
+  ]
+}
