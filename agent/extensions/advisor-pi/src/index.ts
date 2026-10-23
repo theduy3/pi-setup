@@ -10,9 +10,9 @@ import { Type, type Static } from "typebox";
 
 export const STATE_ENTRY = "advisor-pi-state";
 const TOOL_NAME = "advisor";
-export const DEFAULT_ADVISOR_MODEL = "openai-codex/gpt-5.6-sol";
+export const DEFAULT_ADVISOR_MODEL = "openai-codex-account-2/gpt-6.1-sol";
 export const LEGACY_DEFAULT_ADVISOR_MODEL = "openai-codex/gpt-5.5";
-const DEFAULT_ADVISOR_THINKING_LEVEL: AdvisorThinkingLevel = "high";
+const DEFAULT_ADVISOR_THINKING_LEVEL: AdvisorThinkingLevel = "medium";
 const DEFAULT_MAX_USES = 5;
 const DEFAULT_CACHE_RETENTION: CacheRetention = "short";
 const DEFAULT_TIMEOUT_MS = 600_000;

@@ -1,20 +1,14 @@
 {
   "extensions": [
     "~/.pi/agent/extensions/agentmemory",
-    "!**/agy-pi/**",
-    "!**/9router-pi/**",
-    "!**/claude-code-pi/**",
-    "!**/cursor-pi/**",
-    "!**/grok-pi/**",
-    "!**/opencode-pi/**",
-    "!**/cache-warm/**"
+    "!**/subagents-pi/**"
   ],
   "packages": [
     "git:github.com/shitianfang/jev-use@541c86caabf1eeb0af929256649d460f2708cb42",
-    "/Users/theduy/.pi/agent/local-packages/pi-subagents-0.19.0-patched",
-    "npm:@tian.zuo/pi-devin-acp"
+    "npm:@tian.zuo/pi-devin-acp",
+    "npm:pi-multi-account"
   ],
-  "lastChangelogVersion": "1.0.4",
+  "lastChangelogVersion": "1.4.0",
   "theme": "dark",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.5",
@@ -23,5 +17,37 @@
   "quietStartup": "header",
   "defaultTools": [
     "+codemode"
-  ]
+  ],
+  "skills": [
+    "-/Users/theduy/.agents/skills/animate",
+    "-/Users/theduy/.agents/skills/animation-vocabulary",
+    "-/Users/theduy/.agents/skills/apple-design",
+    "-/Users/theduy/.agents/skills/design-an-interface",
+    "-/Users/theduy/.agents/skills/emil-design-eng",
+    "-/Users/theduy/.agents/skills/find-animation-opportunities",
+    "-/Users/theduy/.agents/skills/gpt-taste",
+    "-/Users/theduy/.agents/skills/high-end-visual-design",
+    "-/Users/theduy/.agents/skills/image-to-code",
+    "-/Users/theduy/.agents/skills/imagegen-frontend-mobile",
+    "-/Users/theduy/.agents/skills/imagegen-frontend-web",
+    "-/Users/theduy/.agents/skills/improve-animations",
+    "-/Users/theduy/.agents/skills/industrial-brutalist-ui",
+    "-/Users/theduy/.agents/skills/minimalist-ui",
+    "-/Users/theduy/.agents/skills/pick-ui-library",
+    "-/Users/theduy/.agents/skills/redesign-existing-projects",
+    "-/Users/theduy/.agents/skills/review-animations",
+    "-/Users/theduy/.agents/skills/stitch-design-taste",
+    "/Users/theduy/Repo/pstack-pi/skills"
+  ],
+  "tuiMode": "fullscreen",
+  "modelThinkingLevels": {
+    "openai-codex/gpt-6.1-sol": "medium",
+    "cursor/claude-4-sonnet": "medium",
+    "cursor/claude-4-sonnet-1m": "medium",
+    "cursor/claude-4-sonnet-1m-thinking": "medium",
+    "xai/grok-4.7": "medium",
+    "xai/grok-4.6": "medium",
+    "devin/claude-opus-5.5": "medium",
+    "openai-codex-account-2/gpt-6.1-sol": "medium"
+  }
 }

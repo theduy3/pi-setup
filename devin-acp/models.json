@@ -1,6 +1,7 @@
 {
-  "fetchedAt": 1791292703359,
+  "fetchedAt": 1792755116225,
   "source": "live",
+  "version": 2,
   "families": [
     {
       "id": "adaptive",
@@ -62,36 +63,39 @@
             "cacheWrite": 0
           },
           "effort": "max"
-        }
-      ]
-    },
-    {
-      "id": "swe-1.7-lightning",
-      "name": "SWE-1.7 Lightning",
-      "aliases": [],
-      "rows": [
+        },
         {
-          "id": "swe-1-7-lightning",
-          "name": "SWE-1.7 Lightning Max",
-          "contextWindow": 202752,
+          "id": "swe-2-medium-lightning",
+          "name": "SWE-2 Medium Lightning",
+          "contextWindow": 262144,
           "cost": {
-            "input": 2.5,
-            "output": 12.5,
-            "cacheRead": 1,
+            "input": 1,
+            "output": 5,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           }
         },
         {
-          "id": "swe-1-7-lightning-medium",
-          "name": "SWE-1.7 Lightning Medium",
-          "contextWindow": 202752,
+          "id": "swe-2-high-lightning",
+          "name": "SWE-2 High Lightning",
+          "contextWindow": 262144,
           "cost": {
-            "input": 2.5,
-            "output": 12.5,
-            "cacheRead": 1,
+            "input": 1,
+            "output": 5,
+            "cacheRead": 0.1,
             "cacheWrite": 0
-          },
-          "effort": "medium"
+          }
+        },
+        {
+          "id": "swe-2-max-lightning",
+          "name": "SWE-2 Max Lightning",
+          "contextWindow": 262144,
+          "cost": {
+            "input": 1,
+            "output": 5,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          }
         }
       ]
     },
@@ -743,6 +747,49 @@
       ]
     },
     {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "aliases": [],
+      "rows": [
+        {
+          "id": "gemini-4-argon-medium",
+          "name": "Gemini 4 Argon Medium",
+          "contextWindow": 1048576,
+          "cost": {
+            "input": 1,
+            "output": 5,
+            "cacheRead": 0.05,
+            "cacheWrite": 0
+          },
+          "effort": "medium"
+        },
+        {
+          "id": "gemini-4-argon-low",
+          "name": "Gemini 4 Argon Low",
+          "contextWindow": 1048576,
+          "cost": {
+            "input": 1,
+            "output": 5,
+            "cacheRead": 0.05,
+            "cacheWrite": 0
+          },
+          "effort": "low"
+        },
+        {
+          "id": "gemini-4-argon-high",
+          "name": "Gemini 4 Argon High",
+          "contextWindow": 1048576,
+          "cost": {
+            "input": 1,
+            "output": 5,
+            "cacheRead": 0.05,
+            "cacheWrite": 0
+          },
+          "effort": "high"
+        }
+      ]
+    },
+    {
       "id": "kimi-k3",
       "name": "Kimi K3",
       "aliases": [],
@@ -920,7 +967,7 @@
           "cost": {
             "input": 2,
             "output": 10,
-            "cacheRead": 0.2,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "effort": "medium"
@@ -932,7 +979,7 @@
           "cost": {
             "input": 2,
             "output": 10,
-            "cacheRead": 0.2,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "effort": "low"
@@ -944,7 +991,7 @@
           "cost": {
             "input": 2,
             "output": 10,
-            "cacheRead": 0.2,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "effort": "high"
@@ -956,7 +1003,7 @@
           "cost": {
             "input": 2,
             "output": 10,
-            "cacheRead": 0.2,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "effort": "xhigh"
@@ -968,7 +1015,7 @@
           "cost": {
             "input": 2,
             "output": 10,
-            "cacheRead": 0.2,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "effort": "max"
@@ -1484,6 +1531,73 @@
             "input": 2,
             "output": 10,
             "cacheRead": 0.2,
+            "cacheWrite": 0
+          },
+          "effort": "max"
+        }
+      ]
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "aliases": [],
+      "rows": [
+        {
+          "id": "claude-haiku-5-5-low",
+          "name": "Claude Haiku 5.5 Low",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          },
+          "effort": "low"
+        },
+        {
+          "id": "claude-haiku-5-5-medium",
+          "name": "Claude Haiku 5.5 Medium",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          },
+          "effort": "medium"
+        },
+        {
+          "id": "claude-haiku-5-5-high",
+          "name": "Claude Haiku 5.5 High",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          },
+          "effort": "high"
+        },
+        {
+          "id": "claude-haiku-5-5-xhigh",
+          "name": "Claude Haiku 5.5 XHigh",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh"
+        },
+        {
+          "id": "claude-haiku-5-5-max",
+          "name": "Claude Haiku 5.5 Max",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cacheRead": 0.01,
             "cacheWrite": 0
           },
           "effort": "max"
@@ -2247,49 +2361,6 @@
       ]
     },
     {
-      "id": "grok-4.5",
-      "name": "Grok 4.5",
-      "aliases": [],
-      "rows": [
-        {
-          "id": "grok-4-5-low",
-          "name": "Grok 4.5 Low",
-          "contextWindow": 500000,
-          "cost": {
-            "input": 2,
-            "output": 6,
-            "cacheRead": 0.3,
-            "cacheWrite": 0
-          },
-          "effort": "low"
-        },
-        {
-          "id": "grok-4-5-medium",
-          "name": "Grok 4.5 Medium",
-          "contextWindow": 500000,
-          "cost": {
-            "input": 2,
-            "output": 6,
-            "cacheRead": 0.3,
-            "cacheWrite": 0
-          },
-          "effort": "medium"
-        },
-        {
-          "id": "grok-4-5-high",
-          "name": "Grok 4.5 High",
-          "contextWindow": 500000,
-          "cost": {
-            "input": 2,
-            "output": 6,
-            "cacheRead": 0.3,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        }
-      ]
-    },
-    {
       "id": "grok-4.6",
       "name": "Grok 4.6",
       "aliases": [],
@@ -2400,78 +2471,78 @@
       ]
     },
     {
-      "id": "inkling",
-      "name": "Inkling",
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
       "aliases": [],
       "rows": [
         {
-          "id": "inkling-none",
-          "name": "Inkling None",
+          "id": "muse-wonder-1-0-minimal",
+          "name": "Muse Wonder Minimal",
           "contextWindow": 1048576,
           "cost": {
-            "input": 1.4,
-            "output": 4.4,
-            "cacheRead": 0.26,
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
-          "effort": "none"
+          "effort": "minimal"
         },
         {
-          "id": "inkling-low",
-          "name": "Inkling Low",
+          "id": "muse-wonder-1-0-low",
+          "name": "Muse Wonder Low",
           "contextWindow": 1048576,
           "cost": {
-            "input": 1.4,
-            "output": 4.4,
-            "cacheRead": 0.26,
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "low"
         },
         {
-          "id": "inkling-medium",
-          "name": "Inkling Medium",
+          "id": "muse-wonder-1-0-medium",
+          "name": "Muse Wonder Medium",
           "contextWindow": 1048576,
           "cost": {
-            "input": 1.4,
-            "output": 4.4,
-            "cacheRead": 0.26,
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "medium"
         },
         {
-          "id": "inkling-high",
-          "name": "Inkling High",
+          "id": "muse-wonder-1-0-high",
+          "name": "Muse Wonder High",
           "contextWindow": 1048576,
           "cost": {
-            "input": 1.4,
-            "output": 4.4,
-            "cacheRead": 0.26,
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "high"
         },
         {
-          "id": "inkling-xhigh",
-          "name": "Inkling X-High",
+          "id": "muse-wonder-1-0-xhigh",
+          "name": "Muse Wonder XHigh",
           "contextWindow": 1048576,
           "cost": {
-            "input": 1.4,
-            "output": 4.4,
-            "cacheRead": 0.26,
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "xhigh"
         },
         {
-          "id": "inkling-max",
-          "name": "Inkling Max",
+          "id": "muse-wonder-1-0-max",
+          "name": "Muse Wonder Max",
           "contextWindow": 1048576,
           "cost": {
-            "input": 1.4,
-            "output": 4.4,
-            "cacheRead": 0.26,
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "max"
@@ -2558,7 +2629,31 @@
       "aliases": [],
       "rows": [
         {
-          "id": "deepseek-v4-1-flash-high",
+          "id": "deepseek-v4-1-flash-1017-none",
+          "name": "DeepSeek V4.1 Flash None",
+          "contextWindow": 1048576,
+          "cost": {
+            "input": 0.22,
+            "output": 0.66,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          },
+          "effort": "none"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1017-low",
+          "name": "DeepSeek V4.1 Flash Low",
+          "contextWindow": 1048576,
+          "cost": {
+            "input": 0.22,
+            "output": 0.66,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          },
+          "effort": "low"
+        },
+        {
+          "id": "deepseek-v4-1-flash-1017-high",
           "name": "DeepSeek V4.1 Flash High",
           "contextWindow": 1048576,
           "cost": {
@@ -2570,7 +2665,7 @@
           "effort": "high"
         },
         {
-          "id": "deepseek-v4-1-flash-max",
+          "id": "deepseek-v4-1-flash-1017-max",
           "name": "DeepSeek V4.1 Flash Max",
           "contextWindow": 1048576,
           "cost": {
@@ -2618,6 +2713,31 @@
       "name": "Fusion",
       "aliases": [],
       "rows": [
+        {
+          "id": "fusion-claude-opus-5-5-medium-sidekick-swe-2-medium",
+          "name": "Fusion (Claude Opus 5.5 Medium + SWE-2 Medium)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 0
+          },
+          "effort": "medium"
+        },
+        {
+          "id": "fusion-claude-opus-5-5-medium-fast-sidekick-swe-2-medium",
+          "name": "Fusion (Claude Opus 5.5 Medium Fast + SWE-2 Medium)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "medium",
+          "fast": true
+        },
         {
           "id": "fusion-claude-fable-5-1-medium-sidekick-swe-2-medium",
           "name": "Fusion (Claude Fable 5.1 Medium + SWE-2 Medium)",
@@ -2716,6 +2836,18 @@
           },
           "effort": "high",
           "fast": true
+        },
+        {
+          "id": "fusion-claude-sonnet-5-5-high-sidekick-swe-2-medium",
+          "name": "Fusion (Claude Sonnet 5.5 High + SWE-2 Medium)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "high"
         },
         {
           "id": "fusion-gpt-6-astra-high-sidekick-swe-2-medium",
@@ -2843,29 +2975,16 @@
           "fast": true
         },
         {
-          "id": "fusion-claude-opus-5-5-medium-sidekick-swe-2-medium",
-          "name": "Fusion (Claude Opus 5.5 Medium + SWE-2 Medium)",
+          "id": "fusion-claude-sonnet-5-5-medium-sidekick-swe-2-medium",
+          "name": "Fusion (Claude Sonnet 5.5 Medium + SWE-2 Medium)",
           "contextWindow": 1000000,
           "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "effort": "medium"
-        },
-        {
-          "id": "fusion-claude-opus-5-5-medium-fast-sidekick-swe-2-medium",
-          "name": "Fusion (Claude Opus 5.5 Medium Fast + SWE-2 Medium)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "medium",
-          "fast": true
         },
         {
           "id": "fusion-gpt-6-astra-medium-sidekick-swe-2-medium",
@@ -2991,6 +3110,18 @@
           },
           "effort": "xhigh",
           "fast": true
+        },
+        {
+          "id": "fusion-claude-sonnet-5-5-xhigh-sidekick-swe-2-medium",
+          "name": "Fusion (Claude Sonnet 5.5 XHigh + SWE-2 Medium)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh"
         },
         {
           "id": "fusion-claude-fable-5-1-xhigh-sidekick-swe-2-medium",
@@ -3178,6 +3309,18 @@
           },
           "effort": "low",
           "fast": true
+        },
+        {
+          "id": "fusion-claude-sonnet-5-5-low-sidekick-swe-2-medium",
+          "name": "Fusion (Claude Sonnet 5.5 Low + SWE-2 Medium)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "low"
         },
         {
           "id": "fusion-claude-fable-5-1-low-sidekick-swe-2-medium",
@@ -3429,6 +3572,43 @@
           "fast": true
         },
         {
+          "id": "fusion-claude-sonnet-5-5-max-sidekick-swe-2-medium",
+          "name": "Fusion (Claude Sonnet 5.5 Max + SWE-2 Medium)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "max"
+        },
+        {
+          "id": "fusion-claude-opus-5-5-medium-sidekick-gpt-5-6-luna-high",
+          "name": "Fusion (Claude Opus 5.5 Medium + GPT-5.6 Luna High Thinking)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 0
+          },
+          "effort": "medium"
+        },
+        {
+          "id": "fusion-claude-opus-5-5-medium-fast-sidekick-gpt-5-6-luna-high-priority",
+          "name": "Fusion (Claude Opus 5.5 Medium Fast + GPT-5.6 Luna High Thinking Fast)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "medium",
+          "fast": true
+        },
+        {
           "id": "fusion-claude-fable-5-1-medium-sidekick-gpt-5-6-luna-high",
           "name": "Fusion (Claude Fable 5.1 Medium + GPT-5.6 Luna High Thinking)",
           "contextWindow": 1000000,
@@ -3548,6 +3728,31 @@
             "input": 8,
             "output": 40,
             "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "high",
+          "fast": true
+        },
+        {
+          "id": "fusion-claude-sonnet-5-5-high-sidekick-gpt-5-6-luna-high",
+          "name": "Fusion (Claude Sonnet 5.5 High + GPT-5.6 Luna High Thinking)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "high"
+        },
+        {
+          "id": "fusion-claude-sonnet-5-5-high-fast-sidekick-gpt-5-6-luna-high-priority",
+          "name": "Fusion (Claude Sonnet 5.5 High + GPT-5.6 Luna High Thinking Fast)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "effort": "high",
@@ -3679,25 +3884,25 @@
           "fast": true
         },
         {
-          "id": "fusion-claude-opus-5-5-medium-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Opus 5.5 Medium + GPT-5.6 Luna High Thinking)",
+          "id": "fusion-claude-sonnet-5-5-medium-sidekick-gpt-5-6-luna-high",
+          "name": "Fusion (Claude Sonnet 5.5 Medium + GPT-5.6 Luna High Thinking)",
           "contextWindow": 1000000,
           "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "effort": "medium"
         },
         {
-          "id": "fusion-claude-opus-5-5-medium-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Opus 5.5 Medium Fast + GPT-5.6 Luna High Thinking Fast)",
+          "id": "fusion-claude-sonnet-5-5-medium-fast-sidekick-gpt-5-6-luna-high-priority",
+          "name": "Fusion (Claude Sonnet 5.5 Medium + GPT-5.6 Luna High Thinking Fast)",
           "contextWindow": 1000000,
           "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.4,
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "effort": "medium",
@@ -3829,6 +4034,31 @@
           "fast": true
         },
         {
+          "id": "fusion-claude-sonnet-5-5-xhigh-sidekick-gpt-5-6-luna-high",
+          "name": "Fusion (Claude Sonnet 5.5 XHigh + GPT-5.6 Luna High Thinking)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh"
+        },
+        {
+          "id": "fusion-claude-sonnet-5-5-xhigh-fast-sidekick-gpt-5-6-luna-high-priority",
+          "name": "Fusion (Claude Sonnet 5.5 XHigh + GPT-5.6 Luna High Thinking Fast)",
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh",
+          "fast": true
+        },
+        {
           "id": "fusion-claude-fable-5-1-xhigh-sidekick-gpt-5-6-luna-high",
           "name": "Fusion (Claude Fable 5.1 XHigh + GPT-5.6 Luna High Thinking)",
           "contextWindow": 1000000,
@@ -3942,203 +4172,16 @@
         },
         {
           "id": "fusion-gpt-6-1-sol-xhigh-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (GPT-6.1 Sol XHigh Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
+          "name": "Fusion (GPT-6.1 Sol XHigh Thinking Fast + GPT-5.6 Luna High Thinking Fast)  [1M context, $4 / 1M Input · $0.2 / 1M Cached input · $20 / 1M Output · $0.4 / 1M Sidekick input · $0.04 / 1M Sidekick ca",
+          "contextWindow": 0,
           "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
             "cacheWrite": 0
           },
           "effort": "xhigh",
           "fast": true
-        },
-        {
-          "id": "fusion-gpt-5-6-sol-low-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (GPT-5.6 Sol Low Thinking + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "low"
-        },
-        {
-          "id": "fusion-gpt-5-6-sol-low-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (GPT-5.6 Sol Low Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.8,
-            "cacheWrite": 0
-          },
-          "effort": "low",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-opus-5-low-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Opus 5 Low + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 5,
-            "output": 25,
-            "cacheRead": 0.5,
-            "cacheWrite": 0
-          },
-          "effort": "low"
-        },
-        {
-          "id": "fusion-claude-opus-5-low-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Opus 5 Low Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 1,
-            "cacheWrite": 0
-          },
-          "effort": "low",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-opus-5-5-low-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Opus 5.5 Low + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "low"
-        },
-        {
-          "id": "fusion-claude-opus-5-5-low-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Opus 5.5 Low Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "low",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-fable-5-1-low-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Fable 5.1 Low + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 0.25,
-            "cacheWrite": 0
-          },
-          "effort": "low"
-        },
-        {
-          "id": "fusion-claude-fable-5-1-low-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Fable 5.1 Low + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 0.25,
-            "cacheWrite": 0
-          },
-          "effort": "low",
-          "fast": true
-        },
-        {
-          "id": "fusion-gpt-6-astra-low-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (GPT-6 Astra Low Thinking + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 1,
-            "cacheWrite": 0
-          },
-          "effort": "low"
-        },
-        {
-          "id": "fusion-gpt-6-astra-low-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (GPT-6 Astra Low Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 20,
-            "output": 100,
-            "cacheRead": 2,
-            "cacheWrite": 0
-          },
-          "effort": "low",
-          "fast": true
-        },
-        {
-          "id": "fusion-gpt-6-sol-low-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (GPT-6 Sol Low Thinking + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 2,
-            "output": 10,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "low"
-        },
-        {
-          "id": "fusion-gpt-6-sol-low-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (GPT-6 Sol Low Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "low",
-          "fast": true
-        },
-        {
-          "id": "fusion-gpt-6-1-sol-low-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (GPT-6.1 Sol Low Thinking + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 2,
-            "output": 10,
-            "cacheRead": 0.1,
-            "cacheWrite": 0
-          },
-          "effort": "low"
-        },
-        {
-          "id": "fusion-gpt-6-1-sol-low-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (GPT-6.1 Sol Low Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "low",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-fable-5-1-max-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Fable 5.1 Max + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 0.25,
-            "cacheWrite": 0
-          },
-          "effort": "max"
         }
       ]
     }

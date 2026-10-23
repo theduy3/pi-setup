@@ -2,82 +2,6 @@
   "openai-codex": {
     "models": [
       {
-        "id": "gpt-5.3-codex-spark",
-        "name": "GPT-5.3 Codex Spark",
-        "api": "openai-codex-responses",
-        "provider": "openai-codex",
-        "baseUrl": "https://chatgpt.com/backend-api",
-        "reasoning": true,
-        "input": [
-          "text"
-        ],
-        "cost": {
-          "input": 1.75,
-          "output": 14,
-          "cacheRead": 0.175,
-          "cacheWrite": 0
-        },
-        "contextWindow": 128000,
-        "maxTokens": 128000,
-        "thinkingLevelMap": {
-          "xhigh": "xhigh",
-          "minimal": "low"
-        },
-        "compat": {
-          "supportsOpenAIGrammarTools": true
-        },
-        "type": "chat"
-      },
-      {
-        "id": "gpt-5.5",
-        "name": "GPT-5.5",
-        "api": "openai-codex-responses",
-        "provider": "openai-codex",
-        "baseUrl": "https://chatgpt.com/backend-api",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 5,
-          "output": 30,
-          "cacheRead": 0.5,
-          "cacheWrite": 0,
-          "tiers": [
-            {
-              "inputTokensAbove": 272000,
-              "input": 10,
-              "output": 45,
-              "cacheRead": 1,
-              "cacheWrite": 0
-            }
-          ]
-        },
-        "contextWindow": 272000,
-        "maxTokens": 128000,
-        "thinkingLevelMap": {
-          "xhigh": "xhigh",
-          "minimal": "low"
-        },
-        "compat": {
-          "supportsOpenAIGrammarTools": true,
-          "supportsToolSearch": true,
-          "supportsMidConvoSystemMessages": true
-        },
-        "inputLimits": {
-          "images": {
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
         "id": "gpt-5.6-luna",
         "name": "GPT-5.6 Luna",
         "api": "openai-codex-responses",
@@ -421,7 +345,7 @@
             }
           ]
         },
-        "contextWindow": 272000,
+        "contextWindow": 500000,
         "maxTokens": 128000,
         "thinkingLevelMap": {
           "off": null,
@@ -451,9 +375,9 @@
         "type": "chat"
       }
     ],
-    "checkedAt": 1791349967697,
-    "lastModified": 1791044257000,
-    "etag": "W/\"8003e3819641342fe5725e65d6bea0fb\""
+    "lastModified": 1792584826000,
+    "etag": "W/\"0d8aeb670ec61bff454473f35c84d2b9\"",
+    "checkedAt": 1792755381508
   },
   "xai": {
     "models": [
@@ -494,7 +418,7 @@
           "low": "low",
           "medium": "medium",
           "high": "high",
-          "xhigh": null,
+          "xhigh": "xhigh",
           "max": null
         },
         "inputLimits": {
@@ -546,7 +470,7 @@
           "low": "low",
           "medium": "medium",
           "high": "high",
-          "xhigh": null,
+          "xhigh": "xhigh",
           "max": null
         },
         "inputLimits": {
@@ -666,9 +590,9 @@
         "type": "chat"
       }
     ],
-    "checkedAt": 1791349967710,
-    "lastModified": 1791044286000,
-    "etag": "W/\"07f306fc995ef96e3fbfa5a96661e933\""
+    "lastModified": 1792500131000,
+    "etag": "W/\"1b7087c322af749d3775018d783f008d\"",
+    "checkedAt": 1792755381515
   },
   "typesafe": {
     "models": [
@@ -680,7 +604,8 @@
         "provider": "typesafe",
         "baseUrl": "https://api.typesafe.ai/v1/",
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "cost": {
           "input": 0,
@@ -688,11 +613,15 @@
           "cacheRead": 0,
           "cacheWrite": 0
         },
-        "contextWindow": 64000
+        "contextWindow": 64000,
+        "compat": {
+          "imageInput": "assets",
+          "sendImageOptInHeader": true
+        }
       }
     ],
-    "checkedAt": 1791349967652,
-    "lastModified": 1791044281000,
-    "etag": "W/\"47640c642eb6644d668905b81fb24ac1\""
+    "lastModified": 1792751402000,
+    "etag": "W/\"442429959944e1c3cc56a984d9f6051a\"",
+    "checkedAt": 1792755381350
   }
 }

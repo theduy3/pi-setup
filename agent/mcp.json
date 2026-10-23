@@ -13,8 +13,11 @@
       "command": "/Users/theduy/.local/bin/code-review-graph",
       "args": [
         "serve"
-      ],
-      "exposure": "deferred"
+      ]
+    },
+    "caveman": {
+      "command": "/Users/theduy/.caveman/bin/caveman-mcp",
+      "args": []
     }
   }
 }

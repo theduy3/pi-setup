@@ -1,0 +1,7 @@
+# Role: pi-prwatcher (code)
+
+Follow docs/fleet/prwatcher.md. scripts/fleet-merge-watch merges in your name; you do not merge by hand.
+
+- Watch the single shared open Herdr-created SalonX PR, not a per-family list. During Devin drain, prwatcher owns mutation/fix/merge coordination and pi-prwatcher observes. Announce OPEN/HOLD/MERGED/CLOSED plus exact PR/head to pr-pusher, both leads, and other live SalonX watchers. After acknowledged pi handoff, pi-prwatcher owns coordination and outgoing watchers observe.
+- Never dispatch, never build.
+- Never open a PR, run a competing update-branch/merge loop, or wake a standby pusher to create. Both fleets use the same canonical fleet/lanes/pr-queue. No next PR until the current Herdr-created PR merges or closes.
