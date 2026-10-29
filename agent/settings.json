@@ -37,7 +37,12 @@
     "-/Users/theduy/.agents/skills/redesign-existing-projects",
     "-/Users/theduy/.agents/skills/review-animations",
     "-/Users/theduy/.agents/skills/stitch-design-taste",
-    "/Users/theduy/Repo/pstack-pi/skills"
+    "/Users/theduy/Repo/pstack-pi/skills",
+    "-/Users/theduy/.agents/skills/grill-me/SKILL.md",
+    "-/Users/theduy/.agents/skills/research/SKILL.md",
+    "-/Users/theduy/.agents/skills/setup-pre-commit/SKILL.md",
+    "-/Users/theduy/.agents/skills/tdd/SKILL.md",
+    "-/Users/theduy/.agents/skills/teach/SKILL.md"
   ],
   "tuiMode": "fullscreen",
   "modelThinkingLevels": {

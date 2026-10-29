@@ -13,28 +13,29 @@
 		"openai-codex": {
 			"provider": "openai-codex",
 			"family": "codex",
-			"fetchedAt": 1792770406004,
+			"fetchedAt": 1793258439483,
 			"credentialHash": "f5d5179d2f70",
 			"plan": "team",
+			"account": "duynt1989@gmail.com",
+			"serviceable": true,
 			"primary": {
-				"usedPercent": 11,
-				"resetAt": 1793308523000,
+				"usedPercent": 2,
+				"resetAt": 1793856401000,
 				"windowSeconds": 604800
 			},
 			"credits": {
 				"hasCredits": false,
 				"unlimited": false,
 				"balance": "0E-10"
-			},
-			"account": "duynt1989@gmail.com"
+			}
 		},
 		"xai": {
 			"provider": "xai",
 			"family": "xai",
-			"fetchedAt": 1792767845184,
-			"credentialHash": "a01f3feed091",
+			"fetchedAt": 1793258272515,
+			"credentialHash": "86e5ddb1a5e1",
 			"primary": {
-				"usedPercent": 9,
+				"usedPercent": 55,
 				"resetAt": 1793259204537,
 				"windowSeconds": 604800
 			}
@@ -42,7 +43,7 @@
 	},
 	"codexModelCatalogByProvider": {
 		"openai-codex": {
-			"fetchedAt": 1792770369888,
+			"fetchedAt": 1793258400538,
 			"models": [
 				{
 					"id": "gpt-6.1-sol",
@@ -70,6 +71,33 @@
 					"contextWindow": 500000,
 					"maxTokens": 128000,
 					"priority": 0
+				},
+				{
+					"id": "gpt-6.1-terra",
+					"name": "GPT-6.1 Terra",
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": null,
+						"minimal": "low",
+						"low": "low",
+						"medium": "medium",
+						"high": "high",
+						"xhigh": "xhigh",
+						"max": "max"
+					},
+					"input": [
+						"text",
+						"image"
+					],
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0
+					},
+					"contextWindow": 500000,
+					"maxTokens": 128000,
+					"priority": 1
 				},
 				{
 					"id": "gpt-6-astra",
@@ -444,9 +472,5 @@
 			"at": 1792212897898
 		}
 	],
-	"limitRefusalByProvider": {},
-	"pendingFrom": "openai-codex/gpt-6.1-sol",
-	"pendingSince": 1792770223494,
-	"pendingReason": "temporary provider failure: Codex SSE response headers timed out after 300000ms",
-	"pendingOwner": "44661:1792762585350:yid0z4j2l1"
+	"limitRefusalByProvider": {}
 }
