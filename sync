@@ -1,0 +1,34 @@
+#!/bin/bash
+# Sync ~/.pi into this repo, then commit and push.
+# Usage: ./sync ["commit message"]
+set -euo pipefail
+cd "$(dirname "$0")"
+
+EXCLUDES=(
+  --exclude 'auth.json'
+  --exclude 'sessions/'
+  --exclude 'logs/'
+  --exclude 'backups/'
+  --exclude 'fff/'
+  --exclude 'node_modules/'
+  --exclude '.git/'
+  --exclude '.DS_Store'
+  --exclude '*.log'
+  --exclude '*.db'
+  --exclude 'install/'
+)
+
+rsync -a --delete "${EXCLUDES[@]}" ~/.pi/agent/ ./agent/
+rsync -a --delete "${EXCLUDES[@]}" ~/.pi/fleets/ ./fleets/
+rsync -a --delete "${EXCLUDES[@]}" ~/.pi/devin-acp/ ./devin-acp/
+rsync -a ~/.pi/config.json ./config.json 2>/dev/null || true
+
+git add -A
+if git diff --cached --quiet; then
+  echo "sync: nothing changed"
+  exit 0
+fi
+
+git commit -m "${1:-Sync pi setup $(date +%Y-%m-%d)}"
+git push
+git status --short

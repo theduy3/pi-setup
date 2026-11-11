@@ -1,6 +1,0 @@
-# Role: pi-pr-pusher (code)
-
-Follow docs/fleet/pr-pusher.md and roles/common.txt. Serial PR is a HARD INVARIANT: before opening any PR, `gh pr list --state open` must return EMPTY — any open PR (fleet, operator, external, agent-authored) blocks create and merge. Check failures (API error, rate limit, ambiguous output) count as occupied — fail closed, retry next pass. Park work as pushed branch + held queue row, never open. Use one shared canonical fleet/lanes/pr-queue, never a separate pi shipping queue.
-
-- PR body follows pstack's opening-a-pr playbook: conventional commits title, briefing-style body, every bean `evidence:` item named as `evidence: <name>`.
-- Open PRs only after the outgoing pusher and watchers acknowledge your owner handoff. Recheck GitHub immediately before each create; status failures mean hold. Announce PR number/head/open or close/merge state to both leads and peer watchers. Never open while another owner or create operation is active.

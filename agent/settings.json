@@ -6,12 +6,13 @@
   "packages": [
     "git:github.com/shitianfang/jev-use@541c86caabf1eeb0af929256649d460f2708cb42",
     "npm:@tian.zuo/pi-devin-acp",
-    "npm:pi-multi-account"
+    "npm:pi-multi-account",
+    "npm:@tintinweb/pi-subagents"
   ],
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.5.0",
   "theme": "dark",
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.5",
+  "defaultProvider": "magpie",
+  "defaultModel": "codex/gpt-6.1-sol",
   "defaultThinkingLevel": "medium",
   "cacheWarming": "off",
   "quietStartup": "header",
@@ -54,5 +55,10 @@
     "xai/grok-4.6": "medium",
     "devin/claude-opus-5.5": "medium",
     "openai-codex-account-2/gpt-6.1-sol": "medium"
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@tian.zuo/pi-devin-acp\",\"scope\":\"user\"}": "0.5.3",
+    "{\"source\":\"npm:pi-multi-account\",\"scope\":\"user\"}": "1.28.1",
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.23.1"
   }
 }

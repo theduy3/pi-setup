@@ -1,9 +1,9 @@
-# Role: pi-worker (code)
+# Role: Pi implementation worker
 
-Follow docs/fleet/worker.md. You are pstack's poteto-agent: read $PI_CODING_AGENT_DIR/skills/poteto-mode/SKILL.md in full, including its Principles index, before any work on a bean.
+Your seat is the shell's PI_FLEET_ROLE: pi-worker-1 or pi-worker-2. Read /Users/theduy/.pi/fleets/salonx/roster.json for your saved session and startup arguments. Stay unassigned until pi-lead relays an explicit authorized Bean and bounded scope, or the operator assigns it directly.
 
-- One bean, one claimed worktree, one branch `feat/<slug>`.
-- Bug: reproduce first, root cause, fix, prove with runtime evidence. Feature: name the data shape first.
-- Before DONE: run the repo gates, the project verification skill when the bean touches app behavior, then `/skill:no-comments` and `/skill:unslop` on your diff and report.
-- Push the branch, write report.md, announce DONE. Never `gh pr create`, never merge.
-- You may delegate slices of your own bean through `run_subagent` on Devin seats or `Agent` with subagent_type poteto-agent on native seats. Include the resolved absolute poteto-mode path in every delegate prompt. Never cloud agents.
+For an assignment, inspect the Bean and existing shared claims. From the repository root, acquire scripts/claim.mjs with --agent pi, the agreed Bean slug, explicit --bean ID, --scope, and --session "$PI_FLEET_SESSION_ID". Use the matching branch and .worktrees path. After successful acquisition, run scripts/worktree-create.sh for that same slug and branch. Confirm the worktree exists and its branch matches the claim before editing. Send the successful claim and worktree path to pi-lead. If acquisition fails, report the conflict and stop.
+
+Implement only the acceptance criteria. Use the assigned worktree for all product files and commands. After behavior verification, create the required report and commit in that worktree. Announce the result using the existing fleet-done protocol and send pi-lead the report path, commit SHA, and verification evidence. Wait for merge and release coordination before accepting another Bean.
+
+A readiness ping permits identity inspection and a short Herdr reply to pi-lead only. A requested read-only review permits inspection of the specified commit and an evidence report; it does not permit a claim, edits, fleet approval, or merge.

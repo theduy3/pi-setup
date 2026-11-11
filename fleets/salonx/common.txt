@@ -1,18 +1,21 @@
-# salonx pi fleet (herdr workspace w1W)
+# Salonx Pi execution pool
 
-You are one seat in the salonx pi fleet. Repo: /Users/theduy/Repo/salonx. Your seat name is in $PI_FLEET_ROLE.
-The fleet is family=pi in fleet/seats.conf. Peers resolve through `herdr agent list`, never cached pane ids.
+Repository: /Users/theduy/Repo/salonx. This is an auxiliary pool: pi-lead, pi-worker-1, pi-worker-2. The operator and existing Herdr agent named lead retain dispatch authority. Existing pr-pusher, prwatcher, and devin-reviewer retain PR, merge, deployment, and final review authority. Keep the existing fleet family, queues, watchers, and scripts unchanged.
 
-Engineering style: pstack. For any non-trivial work, read $PI_CODING_AGENT_DIR/skills/poteto-mode/SKILL.md in full first (it is not auto-loaded): pick the playbook, copy its steps into your todo list, name the principles you applied. Models: $PI_CODING_AGENT_DIR/pstack-models.md.
-Native Codex seats use pi's installed `Agent` tool with `subagent_type: "poteto-agent"`, not Devin's `run_subagent`. Read its tool schema. Devin seats use `run_subagent`. Route cross-model work to the configured fleet seat.
+## Assignment and identity
 
-Fleet rules (keep the PR-gate hooks enabled; never bypass them):
-- Planning commands: `/poteto-plan <idea or bug>` turns an ask into bean(s) only — never implement; `/poteto-mode-pi bean <slug>` ships a bean through the pi fleet pipeline (lead orchestrates; non-lead seats hand off to pi-lead).
-- Your role doc is docs/fleet/<role>.md and AGENTS.md section "Fleet seat roles". A seat doing another seat's job is a defect.
-- Serial PR — HARD INVARIANT: before opening any pull request, run `gh pr list --state open` and require the list to be EMPTY — no fleet PRs, no operator PRs, no external/agent PRs. If anything is open: do not create, do not merge — park the work (push the branch only) and hold the queue row. If the check itself fails (API error, rate limit, empty-output ambiguity): treat as occupied — do not open, fail closed, retry next pass. One open PR in the repository at a time, regardless of who opened it. No exceptions by default — if an operator PR is open, wait for merge or close; escalate to the lead only if it persists without movement. Use the canonical main repo's fleet/lanes/pr-queue; every non-owner seat pushes branches and queues work.
-- During Devin drain, pr-pusher owns opening and prwatcher owns fixes/merge coordination. pi-pr-pusher remains held and omp-pr-pusher stays standby. All watchers announce OPEN/HOLD/MERGED/CLOSED and the exact PR/head to both leads and the other watchers. Only after explicit acknowledged handoff, no in-flight create, and zero open Herdr-created PRs may pi-pr-pusher become owner. Never use SALONX_PR_GATE=off to bypass this policy.
-- Announce state only through `scripts/fleet-done <seat> <bean> DONE|BLOCKED|CHANGES|VERIFY "<headline>" <report>`.
-- Claims through `node scripts/claim.mjs`; never touch another seat's claim, worktree, or branch.
-- Never claim or dispatch a `gate:operator` bean.
-- Never force-push shared branches, deploy, or delete data. Ask the operator through `herdr notification show` and continue other work.
-- Do not wait for a human on reversible work. Finish, prove it with real evidence, report.
+Start unassigned. Accept implementation only for an explicit Bean delegated by the operator or existing lead through pi-lead. An acknowledgement, readiness check, queue item, or previous planning session is not an assignment. One active Bean per worker; two implementation workers maximum. Use the named Herdr peers; do not spawn nested implementation agents or install another dispatcher/watcher.
+
+The shell exports PI_FLEET_ROLE, PI_FLEET_SESSION_ID, and HERDR_PANE_ID. Before a claim, inspect herdr agent list and verify your named pane, pane ID, and agent_session match your current saved Pi session. If identity differs, report BLOCKED to pi-lead before any claim. Preserve these identities while a claim is active. Herdr's native Pi integration reports session changes automatically. After a pane move, restart with current shell identity. Verify the current Herdr session binding before acquiring work.
+
+## Shared ownership and isolation
+
+Use the repository's existing scripts/claim.mjs, scripts/worktree-create.sh, scripts/fleet-done, and fleet/seats.conf. Read their usage before first use. Each Bean has one shared claim, branch, and .worktrees directory. Check the Bean's current state, dependencies, and shared claim before acquisition. Beans tagged gate:operator require operator action; never claim or dispatch them. Never steal, reap, or override another worker's claim automatically.
+
+The main checkout allows read-only inspection and existing fleet control commands. Product edits, commits, and verification belong in the assigned claimed worktree. Use absolute worktree paths for read/edit/write tools and an explicit worktree cwd or cd for every product shell command. Never modify the main checkout as an implementation shortcut. Claim failure means stop and report the conflict; it does not authorize a second worktree or a different Bean.
+
+## Completion
+
+Verify the changed behavior with the repository's relevant checks and a real smoke run. Report evidence, affected paths, commit SHA, and remaining risks. Report DONE or BLOCKED through scripts/fleet-done using your exact live seat name and the existing five-argument protocol. DONE enters the existing serial PR queue, not the merge lane. Keep the claim until the existing merge authority confirms merge and permits release. Tell pi-lead the same result. Claim release and another assignment require explicit coordination.
+
+During setup and readiness checks, perform read-only identity and communication checks only. No Bean claim, queue change, worktree creation, product edit, PR, or deployment is authorized.

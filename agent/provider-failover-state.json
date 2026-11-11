@@ -1,49 +1,51 @@
 {
 	"stateVersion": 5,
 	"lastProbeAtByProvider": {
-		"openai-codex": 1792511082966,
+		"openai-codex": 1794432433368,
 		"xai": 1792511082938,
-		"openai-codex-account-2": 1792269625914
+		"openai-codex-account-2": 1792269625914,
+		"devin": 1793258772722
 	},
-	"exhaustedUntilByProvider": {},
+	"exhaustedUntilByProvider": {
+		"openai-codex": 1794433033371
+	},
 	"exhaustedUntilByModel": {},
 	"invalidatedByProvider": {},
 	"usageUntrustedUntilByProvider": {},
 	"usageByProvider": {
+		"xai": {
+			"provider": "xai",
+			"family": "xai",
+			"fetchedAt": 1794432375229,
+			"credentialHash": "ded182f435c5",
+			"primary": {
+				"usedPercent": 36,
+				"resetAt": 1794468804537,
+				"windowSeconds": 604800
+			}
+		},
 		"openai-codex": {
 			"provider": "openai-codex",
 			"family": "codex",
-			"fetchedAt": 1793258439483,
-			"credentialHash": "f5d5179d2f70",
+			"fetchedAt": 1794432433367,
+			"credentialHash": "432808bd6dae",
 			"plan": "team",
 			"account": "duynt1989@gmail.com",
-			"serviceable": true,
+			"serviceable": false,
 			"primary": {
-				"usedPercent": 2,
-				"resetAt": 1793856401000,
+				"usedPercent": 100,
+				"resetAt": 1794471000000,
 				"windowSeconds": 604800
 			},
 			"credits": {
 				"hasCredits": false,
-				"unlimited": false,
-				"balance": "0E-10"
-			}
-		},
-		"xai": {
-			"provider": "xai",
-			"family": "xai",
-			"fetchedAt": 1793258272515,
-			"credentialHash": "86e5ddb1a5e1",
-			"primary": {
-				"usedPercent": 55,
-				"resetAt": 1793259204537,
-				"windowSeconds": 604800
+				"unlimited": false
 			}
 		}
 	},
 	"codexModelCatalogByProvider": {
 		"openai-codex": {
-			"fetchedAt": 1793258400538,
+			"fetchedAt": 1794432553486,
 			"models": [
 				{
 					"id": "gpt-6.1-sol",
@@ -70,7 +72,7 @@
 					},
 					"contextWindow": 500000,
 					"maxTokens": 128000,
-					"priority": 0
+					"priority": 1
 				},
 				{
 					"id": "gpt-6.1-terra",
@@ -97,7 +99,7 @@
 					},
 					"contextWindow": 500000,
 					"maxTokens": 128000,
-					"priority": 1
+					"priority": 2
 				},
 				{
 					"id": "gpt-6-astra",
@@ -178,7 +180,7 @@
 					},
 					"contextWindow": 272000,
 					"maxTokens": 128000,
-					"priority": 5
+					"priority": 6
 				},
 				{
 					"id": "gpt-5.6-sol",
@@ -205,7 +207,7 @@
 					},
 					"contextWindow": 272000,
 					"maxTokens": 128000,
-					"priority": 6
+					"priority": 7
 				},
 				{
 					"id": "gpt-5.6-terra",
@@ -232,7 +234,7 @@
 					},
 					"contextWindow": 272000,
 					"maxTokens": 128000,
-					"priority": 7
+					"priority": 8
 				},
 				{
 					"id": "gpt-5.6-luna",
@@ -259,7 +261,7 @@
 					},
 					"contextWindow": 272000,
 					"maxTokens": 128000,
-					"priority": 8
+					"priority": 9
 				}
 			]
 		},
