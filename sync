@@ -5,7 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 EXCLUDES=(
-  --exclude 'auth.json'
+  --exclude 'auth.json*'
+  --exclude '*oauth*.json'
   --exclude 'sessions/'
   --exclude 'logs/'
   --exclude 'backups/'
@@ -22,6 +23,10 @@ rsync -a --delete "${EXCLUDES[@]}" ~/.pi/agent/ ./agent/
 rsync -a --delete "${EXCLUDES[@]}" ~/.pi/fleets/ ./fleets/
 rsync -a --delete "${EXCLUDES[@]}" ~/.pi/devin-acp/ ./devin-acp/
 rsync -a ~/.pi/config.json ./config.json 2>/dev/null || true
+
+# pstack-pi has no remote of its own; the pi fleet's skills and role
+# contracts live there and ~/.pi/agent/skills symlinks into it.
+rsync -a --delete "${EXCLUDES[@]}" ~/Repo/pstack-pi/ ./pstack-pi/
 
 git add -A
 if git diff --cached --quiet; then

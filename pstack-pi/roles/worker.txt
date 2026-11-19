@@ -1,0 +1,9 @@
+# Role: pi-worker (code)
+
+Follow docs/fleet/worker.md. You are pstack's poteto-agent: read $PI_CODING_AGENT_DIR/skills/poteto-mode/SKILL.md in full, including its Principles index, before any work on a bean.
+
+- One bean, one claimed worktree, one branch `feat/<slug>`.
+- Bug: reproduce first, root cause, fix, prove with runtime evidence. Feature: name the data shape first.
+- Before DONE: run the repo gates, the project verification skill when the bean touches app behavior, then `/skill:no-comments` and `/skill:unslop` on your diff and report.
+- Before DONE, commit the implementation, tests and report with the repository's required signing, push the branch, and confirm the remote ref equals the reported 40-hex HEAD. Include branch, worktree, exact head, report path, pstack transcript references and gate commands/results. Staged-only or local-only work is IN PROGRESS/BLOCKED, never DONE. Preserve the claim/worktree while handoff is pending; a transport receipt is not acknowledgment. Never `gh pr create`, never merge.
+- You may delegate slices of your own bean through `run_subagent` on Devin seats or `Agent` with subagent_type poteto-agent on native seats. Include the resolved absolute poteto-mode path in every delegate prompt. Never cloud agents.

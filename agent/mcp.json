@@ -17,7 +17,18 @@
     },
     "caveman": {
       "command": "/Users/theduy/.caveman/bin/caveman-mcp",
-      "args": []
+      "args": [],
+      "env": {
+        "CAVE_SSRF_ALLOWLIST": "127.0.0.1:3425"
+      }
+    },
+    "plonge": {
+      "command": "/Users/theduy/.local/bin/plonge",
+      "args": [
+        "mcp"
+      ],
+      "exposure": "direct",
+      "description": "Plonge: find and clean developer caches (node_modules, .venv, dist, .next, tool caches) with git safety checks. scan/clean are dry-run unless apply:true."
     }
   }
 }

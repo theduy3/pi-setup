@@ -1,5 +1,5 @@
 {
-  "fetchedAt": 1794430700438,
+  "fetchedAt": 1795110185742,
   "source": "live",
   "version": 2,
   "families": [
@@ -399,6 +399,138 @@
             "input": 8,
             "output": 40,
             "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "max",
+          "fast": true
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "aliases": [],
+      "rows": [
+        {
+          "id": "gpt-6-2-astra-medium",
+          "name": "GPT-6.2 Astra Medium Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "medium"
+        },
+        {
+          "id": "gpt-6-2-astra-low",
+          "name": "GPT-6.2 Astra Low Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "low"
+        },
+        {
+          "id": "gpt-6-2-astra-high",
+          "name": "GPT-6.2 Astra High Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "high"
+        },
+        {
+          "id": "gpt-6-2-astra-xhigh",
+          "name": "GPT-6.2 Astra XHigh Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh"
+        },
+        {
+          "id": "gpt-6-2-astra-max",
+          "name": "GPT-6.2 Astra Max Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "max"
+        },
+        {
+          "id": "gpt-6-2-astra-low-priority",
+          "name": "GPT-6.2 Astra Low Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
+            "cacheWrite": 0
+          },
+          "effort": "low",
+          "fast": true
+        },
+        {
+          "id": "gpt-6-2-astra-medium-priority",
+          "name": "GPT-6.2 Astra Medium Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
+            "cacheWrite": 0
+          },
+          "effort": "medium",
+          "fast": true
+        },
+        {
+          "id": "gpt-6-2-astra-high-priority",
+          "name": "GPT-6.2 Astra High Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
+            "cacheWrite": 0
+          },
+          "effort": "high",
+          "fast": true
+        },
+        {
+          "id": "gpt-6-2-astra-xhigh-priority",
+          "name": "GPT-6.2 Astra XHigh Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh",
+          "fast": true
+        },
+        {
+          "id": "gpt-6-2-astra-max-priority",
+          "name": "GPT-6.2 Astra Max Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
             "cacheWrite": 0
           },
           "effort": "max",
@@ -1908,6 +2040,61 @@
       ]
     },
     {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "aliases": [],
+      "rows": [
+        {
+          "id": "gemini-4-hydrogen-low",
+          "name": "Gemini 4 Hydrogen Low",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cacheRead": 0.08,
+            "cacheWrite": 0
+          },
+          "effort": "low"
+        },
+        {
+          "id": "gemini-4-hydrogen-medium",
+          "name": "Gemini 4 Hydrogen Medium",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cacheRead": 0.08,
+            "cacheWrite": 0
+          },
+          "effort": "medium"
+        },
+        {
+          "id": "gemini-4-hydrogen-high",
+          "name": "Gemini 4 Hydrogen High",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cacheRead": 0.08,
+            "cacheWrite": 0
+          },
+          "effort": "high"
+        },
+        {
+          "id": "gemini-4-hydrogen-xhigh",
+          "name": "Gemini 4 Hydrogen XHigh",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cacheRead": 0.08,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh"
+        }
+      ]
+    },
+    {
       "id": "gpt-5.6-sol",
       "name": "GPT-5.6 Sol",
       "aliases": [],
@@ -2371,6 +2558,138 @@
             "input": 0.4,
             "output": 2.4,
             "cacheRead": 0.04,
+            "cacheWrite": 0
+          },
+          "effort": "max",
+          "fast": true
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "aliases": [],
+      "rows": [
+        {
+          "id": "gpt-6-2-sol-low",
+          "name": "GPT-6.2 Sol Low Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "low"
+        },
+        {
+          "id": "gpt-6-2-sol-medium",
+          "name": "GPT-6.2 Sol Medium Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "medium"
+        },
+        {
+          "id": "gpt-6-2-sol-high",
+          "name": "GPT-6.2 Sol High Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "high"
+        },
+        {
+          "id": "gpt-6-2-sol-xhigh",
+          "name": "GPT-6.2 Sol XHigh Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh"
+        },
+        {
+          "id": "gpt-6-2-sol-max",
+          "name": "GPT-6.2 Sol Max Thinking",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "max"
+        },
+        {
+          "id": "gpt-6-2-sol-low-priority",
+          "name": "GPT-6.2 Sol Low Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 0
+          },
+          "effort": "low",
+          "fast": true
+        },
+        {
+          "id": "gpt-6-2-sol-medium-priority",
+          "name": "GPT-6.2 Sol Medium Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 0
+          },
+          "effort": "medium",
+          "fast": true
+        },
+        {
+          "id": "gpt-6-2-sol-high-priority",
+          "name": "GPT-6.2 Sol High Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 0
+          },
+          "effort": "high",
+          "fast": true
+        },
+        {
+          "id": "gpt-6-2-sol-xhigh-priority",
+          "name": "GPT-6.2 Sol XHigh Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh",
+          "fast": true
+        },
+        {
+          "id": "gpt-6-2-sol-max-priority",
+          "name": "GPT-6.2 Sol Max Thinking Fast",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "max",
@@ -2955,6 +3274,37 @@
       ]
     },
     {
+      "id": "nemotron-3.5-lightning",
+      "name": "Nemotron 3.5 Lightning",
+      "aliases": [],
+      "rows": [
+        {
+          "id": "nemotron-3-5-lightning-none",
+          "name": "Nemotron 3.5 Lightning None",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 0.05,
+            "output": 0.2,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          },
+          "effort": "none"
+        },
+        {
+          "id": "nemotron-3-5-lightning-high",
+          "name": "Nemotron 3.5 Lightning High",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 0.05,
+            "output": 0.2,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          },
+          "effort": "high"
+        }
+      ]
+    },
+    {
       "id": "kimi-k3",
       "name": "Kimi K3",
       "aliases": [],
@@ -3322,6 +3672,31 @@
           "effort": "high"
         },
         {
+          "id": "fusion-gpt-6-2-astra-high-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra High Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "high"
+        },
+        {
+          "id": "fusion-gpt-6-2-astra-high-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra High Thinking Fast + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
+            "cacheWrite": 0
+          },
+          "effort": "high",
+          "fast": true
+        },
+        {
           "id": "fusion-gpt-6-astra-high-sidekick-swe-2-medium",
           "name": "Fusion (GPT-6 Astra High Thinking + SWE-2 Medium)",
           "contextWindow": 1000000,
@@ -3366,6 +3741,31 @@
             "input": 4,
             "output": 20,
             "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "high",
+          "fast": true
+        },
+        {
+          "id": "fusion-gpt-6-2-sol-high-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol High Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "high"
+        },
+        {
+          "id": "fusion-gpt-6-2-sol-high-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol High Thinking Fast + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "high",
@@ -3459,6 +3859,31 @@
           "effort": "medium"
         },
         {
+          "id": "fusion-gpt-6-2-astra-medium-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra Medium Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "medium"
+        },
+        {
+          "id": "fusion-gpt-6-2-astra-medium-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra Medium Thinking Fast + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
+            "cacheWrite": 0
+          },
+          "effort": "medium",
+          "fast": true
+        },
+        {
           "id": "fusion-gpt-6-astra-medium-sidekick-swe-2-medium",
           "name": "Fusion (GPT-6 Astra Medium Thinking + SWE-2 Medium)",
           "contextWindow": 1000000,
@@ -3503,6 +3928,31 @@
             "input": 4,
             "output": 20,
             "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "medium",
+          "fast": true
+        },
+        {
+          "id": "fusion-gpt-6-2-sol-medium-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol Medium Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "medium"
+        },
+        {
+          "id": "fusion-gpt-6-2-sol-medium-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol Medium Thinking Fast + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "medium",
@@ -3645,6 +4095,31 @@
           "fast": true
         },
         {
+          "id": "fusion-gpt-6-2-astra-xhigh-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra XHigh Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh"
+        },
+        {
+          "id": "fusion-gpt-6-2-astra-xhigh-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra XHigh Thinking Fast + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh",
+          "fast": true
+        },
+        {
           "id": "fusion-gpt-6-astra-xhigh-sidekick-swe-2-medium",
           "name": "Fusion (GPT-6 Astra XHigh Thinking + SWE-2 Medium)",
           "contextWindow": 1000000,
@@ -3689,6 +4164,31 @@
             "input": 4,
             "output": 20,
             "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh",
+          "fast": true
+        },
+        {
+          "id": "fusion-gpt-6-2-sol-xhigh-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol XHigh Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "xhigh"
+        },
+        {
+          "id": "fusion-gpt-6-2-sol-xhigh-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol XHigh Thinking Fast + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "xhigh",
@@ -3831,6 +4331,31 @@
           "effort": "low"
         },
         {
+          "id": "fusion-gpt-6-2-astra-low-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra Low Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "low"
+        },
+        {
+          "id": "fusion-gpt-6-2-astra-low-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra Low Thinking Fast + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
+            "cacheWrite": 0
+          },
+          "effort": "low",
+          "fast": true
+        },
+        {
           "id": "fusion-gpt-6-astra-low-sidekick-swe-2-medium",
           "name": "Fusion (GPT-6 Astra Low Thinking + SWE-2 Medium)",
           "contextWindow": 1000000,
@@ -3875,6 +4400,31 @@
             "input": 4,
             "output": 20,
             "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "low",
+          "fast": true
+        },
+        {
+          "id": "fusion-gpt-6-2-sol-low-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol Low Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "effort": "low"
+        },
+        {
+          "id": "fusion-gpt-6-2-sol-low-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol Low Thinking Fast + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "effort": "low",
@@ -3930,6 +4480,31 @@
           "effort": "max"
         },
         {
+          "id": "fusion-gpt-6-2-astra-max-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra Max Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 0
+          },
+          "effort": "max"
+        },
+        {
+          "id": "fusion-gpt-6-2-astra-max-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Astra Max Thinking Fast + SWE-2 Medium)",
+          "contextWindow": 1050000,
+          "cost": {
+            "input": 16,
+            "output": 80,
+            "cacheRead": 0.8,
+            "cacheWrite": 0
+          },
+          "effort": "max",
+          "fast": true
+        },
+        {
           "id": "fusion-gpt-6-astra-max-sidekick-swe-2-medium",
           "name": "Fusion (GPT-6 Astra Max Thinking + SWE-2 Medium)",
           "contextWindow": 1000000,
@@ -3980,9 +4555,9 @@
           "fast": true
         },
         {
-          "id": "fusion-gpt-6-1-sol-max-sidekick-swe-2-medium",
-          "name": "Fusion (GPT-6.1 Sol Max Thinking + SWE-2 Medium)",
-          "contextWindow": 1000000,
+          "id": "fusion-gpt-6-2-sol-max-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol Max Thinking + SWE-2 Medium)",
+          "contextWindow": 1050000,
           "cost": {
             "input": 2,
             "output": 10,
@@ -3992,408 +4567,8 @@
           "effort": "max"
         },
         {
-          "id": "fusion-gpt-6-1-sol-max-fast-sidekick-swe-2-medium",
-          "name": "Fusion (GPT-6.1 Sol Max Thinking Fast + SWE-2 Medium)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "max",
-          "fast": true
-        },
-        {
-          "id": "fusion-gpt-5-6-sol-max-sidekick-swe-2-medium",
-          "name": "Fusion (GPT-5.6 Sol Max Thinking + SWE-2 Medium)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "max"
-        },
-        {
-          "id": "fusion-gpt-5-6-sol-max-fast-sidekick-swe-2-medium",
-          "name": "Fusion (GPT-5.6 Sol Max Thinking Fast + SWE-2 Medium)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.8,
-            "cacheWrite": 0
-          },
-          "effort": "max",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-opus-5-max-sidekick-swe-2-medium",
-          "name": "Fusion (Claude Opus 5 Max + SWE-2 Medium)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 5,
-            "output": 25,
-            "cacheRead": 0.5,
-            "cacheWrite": 0
-          },
-          "effort": "max"
-        },
-        {
-          "id": "fusion-claude-opus-5-max-fast-sidekick-swe-2-medium",
-          "name": "Fusion (Claude Opus 5 Max Fast + SWE-2 Medium)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 1,
-            "cacheWrite": 0
-          },
-          "effort": "max",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-opus-5-5-max-sidekick-swe-2-medium",
-          "name": "Fusion (Claude Opus 5.5 Max + SWE-2 Medium)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "max"
-        },
-        {
-          "id": "fusion-claude-opus-5-5-max-fast-sidekick-swe-2-medium",
-          "name": "Fusion (Claude Opus 5.5 Max Fast + SWE-2 Medium)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "max",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-sonnet-5-5-max-sidekick-swe-2-medium",
-          "name": "Fusion (Claude Sonnet 5.5 Max + SWE-2 Medium)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 2,
-            "output": 10,
-            "cacheRead": 0.1,
-            "cacheWrite": 0
-          },
-          "effort": "max"
-        },
-        {
-          "id": "fusion-claude-opus-5-5-medium-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Opus 5.5 Medium + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "medium"
-        },
-        {
-          "id": "fusion-claude-opus-5-5-medium-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Opus 5.5 Medium Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "medium",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-fable-5-2-medium-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Fable 5.2 Medium + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "medium"
-        },
-        {
-          "id": "fusion-claude-fable-5-2-medium-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Fable 5.2 Medium + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "medium",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-fable-5-1-medium-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Fable 5.1 Medium + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 0.25,
-            "cacheWrite": 0
-          },
-          "effort": "medium"
-        },
-        {
-          "id": "fusion-claude-fable-5-1-medium-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Fable 5.1 Medium + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 0.25,
-            "cacheWrite": 0
-          },
-          "effort": "medium",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-fable-5-2-high-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Fable 5.2 High + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        },
-        {
-          "id": "fusion-claude-fable-5-2-high-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Fable 5.2 High + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "high",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-fable-5-1-high-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Fable 5.1 High + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 0.25,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        },
-        {
-          "id": "fusion-claude-fable-5-1-high-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Fable 5.1 High + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 0.25,
-            "cacheWrite": 0
-          },
-          "effort": "high",
-          "fast": true
-        },
-        {
-          "id": "fusion-gpt-5-6-sol-high-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (GPT-5.6 Sol High Thinking + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        },
-        {
-          "id": "fusion-gpt-5-6-sol-high-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (GPT-5.6 Sol High Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.8,
-            "cacheWrite": 0
-          },
-          "effort": "high",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-opus-5-high-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Opus 5 High + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 5,
-            "output": 25,
-            "cacheRead": 0.5,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        },
-        {
-          "id": "fusion-claude-opus-5-high-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Opus 5 High Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 1,
-            "cacheWrite": 0
-          },
-          "effort": "high",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-opus-5-5-high-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Opus 5.5 High + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        },
-        {
-          "id": "fusion-claude-opus-5-5-high-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Opus 5.5 High Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 8,
-            "output": 40,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "high",
-          "fast": true
-        },
-        {
-          "id": "fusion-claude-sonnet-5-5-high-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (Claude Sonnet 5.5 High + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 2,
-            "output": 10,
-            "cacheRead": 0.1,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        },
-        {
-          "id": "fusion-claude-sonnet-5-5-high-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (Claude Sonnet 5.5 High + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 2,
-            "output": 10,
-            "cacheRead": 0.1,
-            "cacheWrite": 0
-          },
-          "effort": "high",
-          "fast": true
-        },
-        {
-          "id": "fusion-gpt-6-astra-high-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (GPT-6 Astra High Thinking + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 10,
-            "output": 50,
-            "cacheRead": 1,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        },
-        {
-          "id": "fusion-gpt-6-astra-high-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (GPT-6 Astra High Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 20,
-            "output": 100,
-            "cacheRead": 2,
-            "cacheWrite": 0
-          },
-          "effort": "high",
-          "fast": true
-        },
-        {
-          "id": "fusion-gpt-6-sol-high-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (GPT-6 Sol High Thinking + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 2,
-            "output": 10,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        },
-        {
-          "id": "fusion-gpt-6-sol-high-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (GPT-6 Sol High Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.4,
-            "cacheWrite": 0
-          },
-          "effort": "high",
-          "fast": true
-        },
-        {
-          "id": "fusion-gpt-6-1-sol-high-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (GPT-6.1 Sol High Thinking + GPT-5.6 Luna High Thinking)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 2,
-            "output": 10,
-            "cacheRead": 0.1,
-            "cacheWrite": 0
-          },
-          "effort": "high"
-        },
-        {
-          "id": "fusion-gpt-6-1-sol-high-fast-sidekick-gpt-5-6-luna-high-priority",
-          "name": "Fusion (GPT-6.1 Sol High Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-          "contextWindow": 1000000,
-          "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "effort": "high",
-          "fast": true
-        },
-        {
-          "id": "fusion-gpt-5-6-sol-medium-sidekick-gpt-5-6-luna-high",
-          "name": "Fusion (GPT-5.6 Sol Medium Thinking + GPT-5.6 Luna",
+          "id": "fusion-gpt-6-2-sol-max-fast-sidekick-swe-2-medium",
+          "name": "Fusion (GPT-6.2 Sol Max Thinking Fast + SWE-2 Medium)  [1.05M context, $4 / 1M Input · $0.2 / 1M Cached input · $20 / 1M Ou",
           "contextWindow": 0,
           "cost": {
             "input": 0,
@@ -4401,7 +4576,8 @@
             "cacheRead": 0,
             "cacheWrite": 0
           },
-          "effort": "medium"
+          "effort": "max",
+          "fast": true
         }
       ]
     }

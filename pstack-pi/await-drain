@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# await-drain — retry cutover-to-pi every 5 minutes until the devin drain is
+# complete, then hand the cutover plan to pi-lead. Runs in a visible pane;
+# Ctrl+C stops it.
+set -uo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+until "$here/cutover-to-pi"; do
+  echo "$(date '+%H:%M') drain not complete; retry in 5m"
+  sleep 300
+done
+herdr agent prompt pi-lead "Read $here/salonx-cutover-plan.md and complete its remaining beans. salonx-e76n is already merged; do not duplicate it." >/dev/null
+herdr notification show "pi fleet live" --body "devin retired, family=pi, pi-lead shipping the cutover plan" >/dev/null 2>&1 || true
+echo "$(date '+%H:%M') cutover done; pi-lead prompted"

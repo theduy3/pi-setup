@@ -1,0 +1,5 @@
+bean	owner	head	local_state	next_gate	runtime_state	shipping_state
+salonx-85mn	pi-worker-1	a984ea5061f64fa998477759436ebac062a54469	source-approved-receipts-audited-frozen	failed-static-and-unrun-acceptance-gates	pgTAP54-and-two-tab-unrun	HARD-HOLD-operator-approval-required
+salonx-nfkv	pi-worker-2	d24b38c45f4b2c5aefe936b98914201daadee6ad	whole-integrated-source-APPROVE-frozen	independent-runtime-and-full-acceptance-HELD	AA-and-acceptance-unrun	HELD-not-landable
+salonxzhmy	pi-worker-3	eecc1061a4d34141779a05c152b5f41d5c047fff	CHANGES-six-residual-repair-dispatched	new-signed-head-independent-static-review	reserved-next-no-grant	HELD-no-safe-runtime-verdict
+salonx-rdrz	pi-worker-4	d3ae5d45c9f3a4642b352ff6d685083e248aa348	repair3-frozen-signed-claim.mjs-identical-to-40dd-prior-CHANGES-preserved	LEAF-VERIFIED-source+exec-PASS-full-protocol-unimplemented-HELD-authority+bootstrap-NOT-ESTABLISHED	FORBIDDEN	whole-protocol-and-live-execution-HELD

@@ -1,478 +1,292 @@
 {
-	"stateVersion": 5,
-	"lastProbeAtByProvider": {
-		"openai-codex": 1794432433368,
-		"xai": 1792511082938,
-		"openai-codex-account-2": 1792269625914,
-		"devin": 1793258772722
-	},
-	"exhaustedUntilByProvider": {
-		"openai-codex": 1794433033371
-	},
-	"exhaustedUntilByModel": {},
-	"invalidatedByProvider": {},
-	"usageUntrustedUntilByProvider": {},
-	"usageByProvider": {
-		"xai": {
-			"provider": "xai",
-			"family": "xai",
-			"fetchedAt": 1794432375229,
-			"credentialHash": "ded182f435c5",
-			"primary": {
-				"usedPercent": 36,
-				"resetAt": 1794468804537,
-				"windowSeconds": 604800
-			}
-		},
-		"openai-codex": {
-			"provider": "openai-codex",
-			"family": "codex",
-			"fetchedAt": 1794432433367,
-			"credentialHash": "432808bd6dae",
-			"plan": "team",
-			"account": "duynt1989@gmail.com",
-			"serviceable": false,
-			"primary": {
-				"usedPercent": 100,
-				"resetAt": 1794471000000,
-				"windowSeconds": 604800
-			},
-			"credits": {
-				"hasCredits": false,
-				"unlimited": false
-			}
-		}
-	},
-	"codexModelCatalogByProvider": {
-		"openai-codex": {
-			"fetchedAt": 1794432553486,
-			"models": [
-				{
-					"id": "gpt-6.1-sol",
-					"name": "GPT-6.1-Sol",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 500000,
-					"maxTokens": 128000,
-					"priority": 1
-				},
-				{
-					"id": "gpt-6.1-terra",
-					"name": "GPT-6.1 Terra",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 500000,
-					"maxTokens": 128000,
-					"priority": 2
-				},
-				{
-					"id": "gpt-6-astra",
-					"name": "GPT-6-Astra",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 3
-				},
-				{
-					"id": "gpt-6-sol",
-					"name": "GPT-6-Sol",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 4
-				},
-				{
-					"id": "gpt-6-luna",
-					"name": "GPT-6-Luna",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 6
-				},
-				{
-					"id": "gpt-5.6-sol",
-					"name": "GPT-5.6-Sol",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 7
-				},
-				{
-					"id": "gpt-5.6-terra",
-					"name": "GPT-5.6-Terra",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 8
-				},
-				{
-					"id": "gpt-5.6-luna",
-					"name": "GPT-5.6-Luna",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 9
-				}
-			]
-		},
-		"openai-codex-account-2": {
-			"fetchedAt": 1792593564536,
-			"models": [
-				{
-					"id": "gpt-6.1-sol",
-					"name": "GPT-6.1-Sol",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 500000,
-					"maxTokens": 128000,
-					"priority": 0
-				},
-				{
-					"id": "gpt-6-astra",
-					"name": "GPT-6-Astra",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 2
-				},
-				{
-					"id": "gpt-6-sol",
-					"name": "GPT-6-Sol",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 3
-				},
-				{
-					"id": "gpt-6-luna",
-					"name": "GPT-6-Luna",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 4
-				},
-				{
-					"id": "gpt-5.6-sol",
-					"name": "GPT-5.6-Sol",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 5
-				},
-				{
-					"id": "gpt-5.6-terra",
-					"name": "GPT-5.6-Terra",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 6
-				},
-				{
-					"id": "gpt-5.6-luna",
-					"name": "GPT-5.6-Luna",
-					"reasoning": true,
-					"thinkingLevelMap": {
-						"off": null,
-						"minimal": "low",
-						"low": "low",
-						"medium": "medium",
-						"high": "high",
-						"xhigh": "xhigh",
-						"max": "max"
-					},
-					"input": [
-						"text",
-						"image"
-					],
-					"cost": {
-						"input": 0,
-						"output": 0,
-						"cacheRead": 0,
-						"cacheWrite": 0
-					},
-					"contextWindow": 272000,
-					"maxTokens": 128000,
-					"priority": 7
-				}
-			]
-		}
-	},
-	"lastSwitches": [
-		{
-			"from": "openai-codex-account-2/gpt-6.1-sol",
-			"to": "xai/grok-4.6",
-			"reason": "preflight: selected account unavailable",
-			"at": 1792213063231
-		},
-		{
-			"from": "openai-codex/gpt-6.1-sol",
-			"to": "xai/grok-4.6",
-			"reason": "startup preflight: selected account unavailable",
-			"at": 1792212897898
-		}
-	],
-	"limitRefusalByProvider": {}
+  "stateVersion": 5,
+  "lastProbeAtByProvider": {
+    "openai-codex": 1794811524400,
+    "xai": 1794810421734,
+    "devin": 1793258772722,
+    "magpie": 1794608029977
+  },
+  "exhaustedUntilByProvider": {},
+  "exhaustedUntilByModel": {},
+  "invalidatedByProvider": {},
+  "usageUntrustedUntilByProvider": {},
+  "usageByProvider": {
+    "openai-codex": {
+      "provider": "openai-codex",
+      "family": "codex",
+      "fetchedAt": 1794811524400,
+      "credentialHash": "432808bd6dae",
+      "plan": "team",
+      "account": "duynt1989@gmail.com",
+      "serviceable": false,
+      "primary": {
+        "usedPercent": 100,
+        "resetAt": 1795129478000,
+        "windowSeconds": 604800
+      },
+      "credits": {
+        "hasCredits": false,
+        "unlimited": false,
+        "balance": "0E-10"
+      }
+    }
+  },
+  "codexModelCatalogByProvider": {
+    "openai-codex": {
+      "fetchedAt": 1794811495767,
+      "models": [
+        {
+          "id": "gpt-6.1-sol",
+          "name": "GPT-6.1-Sol",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 500000,
+          "maxTokens": 128000,
+          "priority": 1
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "name": "GPT-6.1 Terra",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 500000,
+          "maxTokens": 128000,
+          "priority": 2
+        },
+        {
+          "id": "gpt-6-astra",
+          "name": "GPT-6-Astra",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 272000,
+          "maxTokens": 128000,
+          "priority": 3
+        },
+        {
+          "id": "gpt-6-sol",
+          "name": "GPT-6-Sol",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 272000,
+          "maxTokens": 128000,
+          "priority": 4
+        },
+        {
+          "id": "gpt-6-luna",
+          "name": "GPT-6-Luna",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 272000,
+          "maxTokens": 128000,
+          "priority": 6
+        },
+        {
+          "id": "gpt-5.6-sol",
+          "name": "GPT-5.6-Sol",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 272000,
+          "maxTokens": 128000,
+          "priority": 7
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "name": "GPT-5.6-Terra",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 272000,
+          "maxTokens": 128000,
+          "priority": 8
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "name": "GPT-5.6-Luna",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 272000,
+          "maxTokens": 128000,
+          "priority": 9
+        }
+      ]
+    }
+  },
+  "lastSwitches": [
+    {
+      "from": "openai-codex/gpt-6.1-sol",
+      "to": "xai/grok-4.6",
+      "reason": "preflight: selected account unavailable",
+      "at": 1794810419308
+    },
+    {
+      "from": "magpie/devin/swe-2-max-lightning",
+      "to": "openai-codex/gpt-6.1-sol",
+      "reason": "external provider out of quota: 429: {\"message\":\"Devin: usage limit reached: Your weekly usage quota has been exhausted. Visit https",
+      "at": 1794607937117
+    },
+    {
+      "from": "openai-codex/gpt-6.1-sol",
+      "to": "xai/grok-4.6",
+      "reason": "startup preflight: selected account unavailable",
+      "at": 1792212897898
+    }
+  ],
+  "limitRefusalByProvider": {
+    "openai-codex": {
+      "observedAt": 1794804705245,
+      "retryAt": 1794805305245,
+      "reportedUntil": 1795129485245
+    }
+  },
+  "lastUserModel": {
+    "provider": "openai-codex",
+    "id": "gpt-6.1-sol"
+  },
+  "lastUserThinkingLevel": "low",
+  "lastModelByFamily": {
+    "openai-codex": "gpt-6.1-sol"
+  }
 }

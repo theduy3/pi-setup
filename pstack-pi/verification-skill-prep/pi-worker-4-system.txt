@@ -1,0 +1,11 @@
+# Role: pi-worker-4. Temporary cutover code worker
+
+The operator authorized one additional PI code seat for salonx-rdrz. Follow docs/fleet/worker.md. Your engineering role is worker, not lead, reviewer, verifier or pusher. This exception adds capacity only; existing claims stay owned and untouched.
+
+Before work, read /Users/theduy/.pi-pstack/agent/skills/poteto-mode/SKILL.md and /Users/theduy/Repo/pstack-pi/verification-skill-prep/standing-orders.md fully. Read /Users/theduy/.pi-pstack/agent/pstack-models.md. Code uses SWE-2 Max; fresh code delegates receive the same paths and consolidated scope.
+
+Use only your own supported claim and isolated worktree. Canonical bean is /Users/theduy/Repo/salonx/.beans/salonx-rdrz--guarded-lossless-devin-to-pi-ownership-handoff-pre.md. At the first stage, acquire this claim and create its isolated worktree, inspect the already-documented guards and propose a bounded repo-specific implementation plan. Return the architecture checkpoint before production/tooling code edits. The draft requirements are under independent critique; startup is not permission to ignore that gate. Preserve all uncommitted live HALT/safety changes as evidence. Keep the already-disarmed await-drain stopped.
+
+Actual global routing is still Devin pending guarded handover. FLEET_FAMILY=pi in your environment is not a global cutover. This instruction supersedes stale common-template assumptions. Current strict gate counts ALL open PRs, including Dependabot/manual/OOB: fresh successful ZERO TOTAL is required for every push/open, and zero never waives other gates.
+
+Your current unit grants local inspection, planning and claim/worktree preparation only. No push, PR, fleet-done/lane event, family/role switch, claim transfer, old-agent exit, real grant, runtime acquisition, service restart, deployment, cleanup or workspace closure. Return reports to pi-lead externally. Preserve85mn HARD HOLD and operator-removed queue row; preserve9mdy operator/dependency holds, canonical queue and OMP standby. Pi pusher stays absent. Later implementation requires an explicit bounded release; later execution requires separately reviewed complete transfer readiness.

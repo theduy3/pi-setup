@@ -11,13 +11,13 @@ Compact project statusline footer for Pi.
 Format:
 
 ```text
-current-dir │ branch [changed files] PR #x │ estimated session cost │ CPU % · MEM % │ remaining context tokens (percentage) context zone │ average response speed │ provider/model
+current-dir │ branch [changed files] PR #x │ estimated session cost │ remaining context tokens (percentage) context zone │ average response speed │ provider/model
 ```
 
 Example:
 
 ```text
-pi-extensions │ main [2] PR #12 │ $0.18 │ CPU 42% · MEM 68% │ 😄 840,037 (84.0%) Plan │ 42.5 tps │ openai-codex/gpt-5.5
+pi-extensions │ main [2] PR #12 │ $0.18 │ 😄 840,037 (84.0%) Plan │ 42.5 tps │ openai-codex/gpt-5.5
 ```
 
 Context zone icons change with usage:
@@ -36,8 +36,7 @@ Context zone icons change with usage:
 - Replaces Pi's default footer with a compact responsive statusline.
 - Uses one line when the terminal is wide enough, then wraps into multiple width-safe
   lines on narrow terminals so long branch names do not hide context, speed, or model details.
-- Refreshes git change count and host CPU/memory usage every 5 seconds.
-- Shows **CPU** and **MEM** utilization for the local machine (`CPU 42% · MEM 68%`). CPU is derived from `os.cpus()` time deltas (omitted until the second sample). Memory is `(total - free) / total`. Colors follow the same thresholds as other indicators: default success, warning at ≥85%, error at ≥95%.
+- Refreshes git change count every 5 seconds.
 - Shows average model response speed as output tokens per second (`tps`) across completed assistant responses.
 - Shows a warning when an OpenAI GPT model reaches 272,000 context tokens, the reported pricing breakpoint where the same token costs double. The warning is emitted once per threshold crossing.
 - Shows an **estimated accumulated session cost** in USD, summed from each assistant response's token usage (`input`, `output`, `cache-read`, `cache-write`) and the active model's per-million token rates from Pi's model catalog (aligned with [pi.dev/models](https://pi.dev/models)). This is an estimate only—actual billing may differ by provider, discounts, or OAuth subscriptions.

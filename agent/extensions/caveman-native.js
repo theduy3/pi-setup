@@ -599,7 +599,9 @@ var ProviderRouter = class {
         const expected = mount !== void 0 ? hostOf(mount) : upstreamHostFor(model.provider);
         const host = hostOf(original);
         const reason = authIssue ?? compatibilityIssue ?? headerIssue ?? (!host ? `provider endpoint "${original}" is not an HTTP URL; this provider sends no routable request` : targetsGateway(this.gateway, original) ? `provider baseUrl ${original} points at the Caveman proxy itself, so no mount can carry it; set it to the real upstream and add compat.${model.provider}.base_url to caveman.yaml to route it` : expected === void 0 ? `no compat mount named "${model.provider}" in the local proxy; add compat.${model.provider}.base_url to caveman.yaml to route it` : host !== expected ? `provider endpoint ${host} is not ${expected}` : `provider endpoint path or API "${model.provider}/${model.api}" is not verified by the running proxy`);
-        this.notify(boundedString(`Caveman: pass-through for ${key} (${reason}); no compression`, MAX_MESSAGE_BYTES), "warning");
+        if (original === void 0 || /^https?:/i.test(original)) {
+          this.notify(boundedString(`Caveman: pass-through for ${key} (${reason}); no compression`, MAX_MESSAGE_BYTES), "warning");
+        }
       }
       return;
     }

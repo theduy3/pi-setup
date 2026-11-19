@@ -9,117 +9,6 @@
       },
       "models": [
         {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 1,
-            "cacheWrite": 12.5,
-            "input": 10,
-            "output": 50
-          },
-          "id": "auto/gpt-6-astra",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Astra · routing group",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 2.5,
-            "input": 2,
-            "output": 10
-          },
-          "id": "auto/gpt-6-sol",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Sol · routing group",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.01,
-            "cacheWrite": 0.125,
-            "input": 0.1,
-            "output": 0.5
-          },
-          "id": "auto/gpt-6-luna",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Luna · routing group",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
-          "contextWindow": 500000,
-          "cost": {
-            "cacheRead": 0.1,
-            "cacheWrite": 2.5,
-            "input": 2,
-            "output": 10
-          },
-          "id": "codex/gpt-6.1-sol",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6.1-Sol · Codex",
-          "promptCache": {
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
           "api": "openai-responses",
           "compat": {
             "supportsStrictMode": true
@@ -159,18 +48,18 @@
           },
           "contextWindow": 272000,
           "cost": {
-            "cacheRead": 1,
-            "cacheWrite": 12.5,
-            "input": 10,
-            "output": 50
+            "cacheRead": 0.4,
+            "cacheWrite": 10,
+            "input": 8,
+            "output": 40
           },
-          "id": "codex/gpt-6-astra",
+          "id": "codex/gpt-6.2-astra",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "GPT-6-Astra · Codex",
+          "name": "GPT-6.2-Astra · Codex",
           "promptCache": {
             "short": 300
           },
@@ -190,20 +79,20 @@
           "compat": {
             "supportsStrictMode": true
           },
-          "contextWindow": 272000,
+          "contextWindow": 500000,
           "cost": {
-            "cacheRead": 0.2,
+            "cacheRead": 0.1,
             "cacheWrite": 2.5,
             "input": 2,
             "output": 10
           },
-          "id": "codex/gpt-6-sol",
+          "id": "codex/gpt-6.2-sol",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "GPT-6-Sol · Codex",
+          "name": "GPT-6.2-Sol · Codex",
           "promptCache": {
             "short": 300
           },
@@ -252,106 +141,7 @@
           }
         },
         {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
-          "contextWindow": 272000,
-          "cost": {
-            "cacheRead": 0.4,
-            "cacheWrite": 5,
-            "input": 4,
-            "output": 20
-          },
-          "id": "codex/gpt-5.6-sol",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-5.6-Sol · Codex",
-          "promptCache": {
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
-          "contextWindow": 272000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 2.5,
-            "input": 2,
-            "output": 12
-          },
-          "id": "codex/gpt-5.6-terra",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-5.6-Terra · Codex",
-          "promptCache": {
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "openai-responses",
-          "compat": {
-            "supportsStrictMode": true
-          },
-          "contextWindow": 272000,
-          "cost": {
-            "cacheRead": 0.02,
-            "cacheWrite": 0.25,
-            "input": 0.2,
-            "output": 1.2
-          },
-          "id": "codex/gpt-5.6-luna",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-5.6-Luna · Codex",
-          "promptCache": {
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 262000,
+          "contextWindow": 150000,
           "cost": {
             "cacheRead": 0,
             "cacheWrite": 0,
@@ -377,58 +167,7 @@
           }
         },
         {
-          "contextWindow": 262144,
-          "cost": {
-            "cacheRead": 0.1,
-            "cacheWrite": 0,
-            "input": 1,
-            "output": 5
-          },
-          "id": "devin/swe-2-medium-lightning",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "SWE-2 Medium Lightning · Devin",
-          "reasoning": false
-        },
-        {
-          "contextWindow": 262144,
-          "cost": {
-            "cacheRead": 0.1,
-            "cacheWrite": 0,
-            "input": 1,
-            "output": 5
-          },
-          "id": "devin/swe-2-high-lightning",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "SWE-2 High Lightning · Devin",
-          "reasoning": false
-        },
-        {
-          "contextWindow": 262144,
-          "cost": {
-            "cacheRead": 0.1,
-            "cacheWrite": 0,
-            "input": 1,
-            "output": 5
-          },
-          "id": "devin/swe-2-max-lightning",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "SWE-2 Max Lightning · Devin",
-          "reasoning": false
-        },
-        {
-          "contextWindow": 262144,
+          "contextWindow": 150000,
           "cost": {
             "cacheRead": 0,
             "cacheWrite": 0,
@@ -451,74 +190,6 @@
             "minimal": null,
             "off": null,
             "xhigh": null
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 10,
-            "input": 8,
-            "output": 40
-          },
-          "id": "devin/claude-fable-5-2",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Fable 5.2 · Devin",
-          "promptCache": {
-            "long": 3600,
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.4,
-            "cacheWrite": 0,
-            "input": 16,
-            "output": 80
-          },
-          "id": "devin/claude-fable-5-2-fast",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Fable 5.2 Fast · Devin",
-          "promptCache": {
-            "long": 3600,
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "xhigh": "xhigh"
           }
         },
         {
@@ -563,18 +234,18 @@
           },
           "contextWindow": 1000000,
           "cost": {
-            "cacheRead": 0.4,
-            "cacheWrite": 0,
+            "cacheRead": 0.2,
+            "cacheWrite": 10,
             "input": 8,
             "output": 40
           },
-          "id": "devin/claude-opus-5-5-fast",
+          "id": "devin/claude-fable-5-2",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "Claude Opus 5.5 Fast · Devin",
+          "name": "Claude Fable 5.2 · Devin",
           "promptCache": {
             "long": 3600,
             "short": 300
@@ -587,240 +258,6 @@
             "medium": "medium",
             "minimal": null,
             "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 1,
-            "cacheWrite": 12.5,
-            "input": 10,
-            "output": 50
-          },
-          "id": "devin/gpt-6-astra",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Astra · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 2,
-            "cacheWrite": 0,
-            "input": 20,
-            "output": 100
-          },
-          "id": "devin/gpt-6-astra-priority",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Astra Priority · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 2.5,
-            "input": 2,
-            "output": 10
-          },
-          "id": "devin/gpt-6-sol",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Sol · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": "none",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.4,
-            "cacheWrite": 0,
-            "input": 4,
-            "output": 20
-          },
-          "id": "devin/gpt-6-sol-priority",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Sol Priority · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": "none",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.01,
-            "cacheWrite": 0.125,
-            "input": 0.1,
-            "output": 0.5
-          },
-          "id": "devin/gpt-6-luna",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Luna · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": "none",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.02,
-            "cacheWrite": 0,
-            "input": 0.2,
-            "output": 1
-          },
-          "id": "devin/gpt-6-luna-priority",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Luna Priority · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": "none",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.1,
-            "cacheWrite": 0,
-            "input": 2,
-            "output": 10
-          },
-          "id": "devin/gemini-4-carbon",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 1000000,
-          "name": "Gemini 4 Carbon · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 2,
-            "input": 2,
-            "output": 10
-          },
-          "id": "devin/kimi-k3-1-pro",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 131072,
-          "name": "Kimi K3.1 Pro · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.29879,
-            "cacheWrite": 0,
-            "input": 1.19516,
-            "output": 4.18306
-          },
-          "id": "devin/glm-5-3",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GLM-5.3 · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": null,
-            "minimal": null,
-            "off": null,
-            "xhigh": null
           }
         },
         {
@@ -856,175 +293,13 @@
             "minimal": null,
             "xhigh": "xhigh"
           }
-        },
-        {
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.075,
-            "cacheWrite": 0,
-            "input": 0.75,
-            "output": 3.75
-          },
-          "id": "devin/gemini-3-8-flash",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 65535,
-          "name": "Gemini 3.8 Flash · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": null,
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.5,
-            "cacheWrite": 6.25,
-            "input": 5,
-            "output": 25
-          },
-          "id": "devin/claude-opus-4.7",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Opus 4.7 · Devin",
-          "promptCache": {
-            "long": 3600,
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.5,
-            "cacheWrite": 6.25,
-            "input": 5,
-            "output": 25
-          },
-          "id": "devin/claude-opus-4.8",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Opus 4.8 · Devin",
-          "promptCache": {
-            "long": 3600,
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 1,
-            "cacheWrite": 0,
-            "input": 10,
-            "output": 50
-          },
-          "id": "devin/claude-opus-4.8-fast",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Opus 4.8 Fast · Devin",
-          "promptCache": {
-            "long": 3600,
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.5,
-            "cacheWrite": 6.25,
-            "input": 5,
-            "output": 25
-          },
-          "id": "devin/claude-opus-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Opus 5 · Devin",
-          "promptCache": {
-            "long": 3600,
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "xhigh": "xhigh"
-          }
         }
       ],
       "name": "magpie"
     },
     "cursor": {
       "api": "openai-completions",
-      "baseUrl": "http://127.0.0.1:56982/v1",
+      "baseUrl": "http://127.0.0.1:56016/v1",
       "models": [
         {
           "id": "claude-4-sonnet",
@@ -1640,7 +915,7 @@
     },
     "cursor-account-2": {
       "api": "openai-completions",
-      "baseUrl": "http://127.0.0.1:56982/v1",
+      "baseUrl": "http://127.0.0.1:56016/v1",
       "models": [
         {
           "id": "claude-4-sonnet",

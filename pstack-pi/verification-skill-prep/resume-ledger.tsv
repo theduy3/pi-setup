@@ -1,0 +1,7 @@
+bean	head	source_verdict	verification_level	runtime	landable	evidence
+salonx-85mn	a984ea5061f64fa998477759436ebac062a54469	APPROVE-bounded-C1-C2	verifier-blocked	UNRUN	NO	/Users/theduy/.pi-pstack/fleets/salonx/evidence/review-salonx-85mn-a984ea5061f64fa998477759436ebac062a54469.md
+salonx-nfkv	f82e1adf7ac26f135015340472d0da2edbd00f3a	APPROVE-source-component-proof	verifier-blocked	UNRUN	NO	/Users/theduy/.pi-pstack/fleets/salonx/evidence/review-salonx-nfkv-f82e1adf7ac26f135015340472d0da2edbd00f3a.md
+salonxzhmy	eecc1061a4d34141779a05c152b5f41d5c047fff	CHANGES-six-executed-safety-failures	verifier-failed	UNRUN	NO	/Users/theduy/.pi-pstack/fleets/salonx/evidence/salonxzhmy-independent-eecc1061a4d34141779a05c152b5f41d5c047fff/report.md
+salonx-rdrz	bc94a00ebb59c106ef0b1a21e24e3f9c1a85c955	PENDING-source-execution-CHANGES-pre-refusal-lookup	verifier-failed	UNRUN	NO	/Users/theduy/.pi-pstack/fleets/salonx/evidence/salonx-rdrz/operator-steal-leaf-independent-verification.md
+salonx-nfkv	d24b38c45f4b2c5aefe936b98914201daadee6ad	APPROVE-whole-integrated-source	execution-and-runtime-HELD	UNRUN	NO	/Users/theduy/.pi-pstack/fleets/salonx/evidence/review-salonx-nfkv-d24b38c45f4b2c5aefe936b98914201daadee6ad.md
+salonx-rdrz	d3ae5d45c9f3a4642b352ff6d685083e248aa348	APPROVE-whole-leaf-source	LEAF-VERIFIED-bounded-exec-PASS	UNRUN	NO	/Users/theduy/.pi-pstack/fleets/salonx/evidence/salonx-rdrz/operator-steal-leaf-repair2-independent-verification.md

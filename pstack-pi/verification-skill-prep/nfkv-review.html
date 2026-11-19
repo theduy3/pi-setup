@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalonX appearance review | nfkv</title>
+<style>
+body{margin:0;background:#f4f4f4;color:#171717;font:16px/1.5 system-ui,sans-serif}header,main{max-width:1560px;margin:auto;padding:24px}header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ccc;z-index:1}h1{font-size:24px;margin:0 0 8px}p{margin:6px 0}nav a{margin-right:20px;color:#134db3}section{scroll-margin-top:180px;margin:0 0 48px}h2{font-size:21px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,390px);gap:24px;align-items:start}figure{margin:0}figcaption{margin-bottom:8px}img{display:block;width:100%;height:auto;border:1px solid #bbb;background:white}a{color:#134db3}.notice{font-size:14px;color:#555}@media(max-width:800px){.pair{grid-template-columns:1fr}header{position:static}.mobile{max-width:390px}}
+</style>
+</head>
+<body>
+<header>
+<h1>SalonX Light/Dark appearance review</h1>
+<p>Bean <strong>salonx-nfkv</strong>. Evidence for head <code>4f2e353ed</code>. Desktop and iPhone 14 screenshots are paired below. Click an image for its original.</p>
+<p class="notice">These are captured screenshots, not a live app. Visual approval does not authorize production activation or waive outstanding tests and independent review.</p>
+<nav><a href="#step-1">Sign-in</a><a href="#step-3">Profile</a><a href="#step-7">Store setting</a><a href="#step-8">Automatic</a><a href="#step-9">Logout</a></nav>
+</header>
+<main id="screenshots"></main>
+<script>
+const base='file:///Users/theduy/Repo/salonx/.worktrees/salonx-nfkv/.verify-salonx/evidence/20261013T000000-final/';
+const steps=[['01-landing-light.png','Logged-out landing in Light'],['02-logged-in-light.png','Authenticated app in Light'],['03-profile-dark-drafted.png','Profile Dark preference drafted'],['04-profile-dark-applied.png','Profile Dark preference applied'],['05-reload-stays-dark.png','Reload retains Dark'],['06-back-to-store-default-light.png','Return to Store default, Light'],['07-config-dark-adopted.png','Store Dark setting saved and adopted'],['08-auto-follows-device.png','Automatic follows device preference'],['09-logged-out-light.png','Logout returns to Light']];
+const main=document.getElementById('screenshots');
+steps.forEach(([file,title],i)=>{const section=document.createElement('section');section.id='step-'+(i+1);const heading=document.createElement('h2');heading.textContent=(i+1)+'. '+title;section.append(heading);const pair=document.createElement('div');pair.className='pair';[['Desktop',file,'desktop'],['iPhone 14','m'+file,'mobile']].forEach(([label,name,kind])=>{const figure=document.createElement('figure');figure.className=kind;const caption=document.createElement('figcaption');caption.textContent=label+' · '+name;const link=document.createElement('a');link.href=base+name;link.target='_blank';link.rel='noopener';const image=document.createElement('img');image.src=base+name;image.alt=label+': '+title;image.loading=i===0?'eager':'lazy';link.append(image);figure.append(caption,link);pair.append(figure)});section.append(pair);main.append(section)});
+</script>
+</body>
+</html>

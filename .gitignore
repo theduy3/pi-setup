@@ -1,5 +1,7 @@
 # Never commit secrets or session data
 auth.json
+auth.json.*
+*oauth*.json
 sessions/
 **/sessions/
 logs/

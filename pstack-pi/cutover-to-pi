@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# cutover-to-pi — hand the salonx lanes from the devin fleet (w1F) to the pi
+# fleet. Every check runs before any change; a failed check changes nothing.
+# Changes: exit every devin agent in w1F (panes stay open as shells), retire
+# the devin stall-guard launchd jobs, verify no devin writer is left, set
+# family=pi, start pi-pr-pusher. Keeps fleet-watcher (family-neutral) and
+# .devin/hooks.v1.json (the PR gate for devin-model pi seats, whose tools run
+# server-side in Devin). Safe to rerun: each step converges.
+set -euo pipefail
+
+repo="${SALONX_REPO:-$HOME/Repo/salonx}"
+here="$(cd "$(dirname "$0")" && pwd)"
+label="salonx - PI FLEET"
+cd "$repo"
+fail() { echo "REFUSED: $*" >&2; exit 1; }
+
+# --- preflight: pi fleet ---------------------------------------------------
+ws="$(herdr workspace list | jq -r --arg l "$label" '[.result.workspaces[] | select(.label | endswith($l)) | .workspace_id] | if length == 1 then .[0] else empty end')"
+[[ -n "$ws" ]] || fail "need exactly one workspace labeled '$label'"
+agents="$(herdr agent list)"
+for seat in pi-lead pi-prwatcher pi-reviewer pi-verifier pi-worker-1 pi-worker-2 pi-worker-3; do
+  jq -e --arg s "$seat" --arg w "$ws" '.result.agents[] | select(.name == $s and .workspace_id == $w)' <<<"$agents" >/dev/null \
+    || fail "seat $seat is not live in $ws"
+done
+panes="$(herdr pane list --workspace "$ws")"
+pane="$(jq -r '[.result.panes[] | select(.label == "pi-pr-pusher") | .pane_id] | if length == 1 then .[0] else empty end' <<<"$panes")"
+[[ -n "$pane" ]] || fail "need exactly one pane labeled pi-pr-pusher in $ws"
+pusher_live=""
+jq -e --arg w "$ws" '.result.agents[] | select(.name == "pi-pr-pusher" and .workspace_id == $w)' <<<"$agents" >/dev/null && pusher_live=1
+[[ -n "$pusher_live" ]] || jq -e --arg p "$pane" '.result.panes[] | select(.pane_id == $p) | select((.agent // "") == "")' <<<"$panes" >/dev/null \
+  || fail "pusher pane $pane is not a free shell"
+
+
+# --- preflight: routing prerequisite is merged and installed ----------------
+# A pi reviewer must not receive the bean author's claim-bound pane.
+merged="$(gh pr list --state merged --search 'salonx-e76n in:title' --json number --jq length)"
+[[ "$merged" != 0 ]] || fail "salonx-e76n routing prerequisite has not merged"
+git fetch --quiet origin main
+for script in scripts/fleet-lib.sh scripts/fleet-seat-guard; do
+  expected="$(git rev-parse "origin/main:$script")"
+  actual="$(git hash-object "$script")"
+  [[ "$actual" == "$expected" ]] || fail "$script has not converged to origin/main"
+done
+# --- preflight: devin drain ------------------------------------------------
+open="$(gh pr list --state open --json number --jq length)"
+[[ "$open" == 0 ]] || fail "$open open PR(s)"
+[[ ! -s fleet/lanes/pr-queue ]] || fail "pr-queue not empty"
+[[ ! -s fleet/lanes/land ]] || fail "land lane not empty"
+live_devin="$(node scripts/claim.mjs status 2>/dev/null | awk '$1 != "STALE" && $2 ~ /^devin/' | wc -l | tr -d ' ')"
+[[ "$live_devin" == 0 ]] || fail "$live_devin live devin claim(s)"
+
+# --- preflight: devin seats are quiet --------------------------------------
+devin_panes() { herdr pane list --workspace w1F | jq -r '.result.panes[] | select(.agent == "devin") | .pane_id'; }
+busy="$(herdr pane list --workspace w1F | jq -r '[.result.panes[] | select(.agent == "devin" and (.agent_status == "working" or .agent_status == "blocked")) | .pane_id] | join(" ")')"
+[[ -z "$busy" ]] || fail "devin seats still busy: $busy"
+
+
+# Refuse unrelated pushers before stopping any old agent.
+foreign_pushers="$(jq -r '[.result.agents[] |
+  select((.name // "") | test("pusher")) |
+  select(.name != "pi-pr-pusher") |
+  select(.workspace_id != "w1F" or .agent != "devin") |
+  .pane_id] | join(" ")' <<<"$agents")"
+[[ -z "$foreign_pushers" ]] || fail "unrelated pusher seat(s): $foreign_pushers"
+
+# Record the retiring foreground groups, including tool-server descendants.
+# All recorded processes must exit before family=pi can begin.
+retiring_pids=""
+for p in $(devin_panes); do
+  info="$(herdr pane process-info --pane "$p")"
+  pids="$(jq -r '.result.process_info.foreground_processes[].pid' <<<"$info")"
+  [[ -n "$pids" ]] || fail "cannot identify retiring processes in $p"
+  retiring_pids="$retiring_pids $pids"
+done
+# --- changes ---------------------------------------------------------------
+# 1. Exit every devin agent in w1F. `/exit` returns the pane to its shell, so
+#    seat-guard and the stall guards have no devin seat left to prompt.
+for p in $(devin_panes); do
+  herdr pane send-text "$p" "/exit" >/dev/null && herdr pane send-keys "$p" enter >/dev/null
+done
+for _ in $(seq 1 30); do [[ -z "$(devin_panes)" ]] && break; sleep 2; done
+left="$(devin_panes | tr '\n' ' ')"
+[[ -z "$left" ]] || fail "devin agents did not exit: $left (nothing else changed)"
+for _ in $(seq 1 30); do
+  live=""
+  for pid in $retiring_pids; do kill -0 "$pid" 2>/dev/null && live="$live $pid"; done
+  [[ -z "$live" ]] && break
+  sleep 2
+done
+[[ -z "$live" ]] || fail "retired agent processes still running:$live"
+echo "devin agents exited; w1F panes left open"
+
+# 2. Retire the devin rate-limit stall guards and prove they stopped.
+mkdir -p "$HOME/pi-backups/retired-launchagents"
+for plist in "$HOME"/Library/LaunchAgents/com.theduy.herdr-stall-guard.*.plist; do
+  [[ -f "$plist" ]] || continue
+  launchctl bootout "gui/$(id -u)/$(basename "$plist" .plist)" 2>/dev/null || true
+  mv "$plist" "$HOME/pi-backups/retired-launchagents/"
+  echo "retired $(basename "$plist")"
+done
+sleep 2
+if pgrep -f herdr-stall-guard.sh >/dev/null; then fail "stall guards still running: $(pgrep -f herdr-stall-guard.sh | tr '\n' ' ')"; fi
+echo "no stall guard running"
+
+# 3. Switch the active family. The watcher reads seats.conf every tick.
+if grep -qE '^family=' fleet/seats.conf; then
+  sed -i '' -E 's/^family=.*/family=pi/' fleet/seats.conf
+else
+  printf '\nfamily=pi\n' >> fleet/seats.conf
+fi
+echo "family=$(source scripts/fleet-lib.sh && fleet_family)"
+
+# 4. Start pi-pr-pusher, now the only *pusher* seat the PR gate can see.
+if herdr agent list | jq -e '.result.agents[] | select((.name // "") | test("pusher")) | select(.name != "pi-pr-pusher")' >/dev/null; then
+  fail "a non-pi pusher seat is still live"
+fi
+if [[ -z "$pusher_live" ]]; then
+  herdr agent start pi-pr-pusher --kind pi --pane "$pane" --timeout 120000 -- \
+    --model devin/swe-2 --thinking max --name pi-pr-pusher \
+    --session-dir "$HOME/.pi-pstack/fleets/salonx/sessions" \
+    --append-system-prompt "$here/roles/common.txt" \
+    --append-system-prompt "$here/roles/pr-pusher.txt" >/dev/null
+  herdr agent prompt pi-pr-pusher "/devin mode bypass" >/dev/null
+fi
+echo "pi-pr-pusher live in $pane ($ws)"

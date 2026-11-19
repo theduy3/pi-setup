@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# fleet-up-pi — create the "salonx - PI FLEET" herdr workspace and start the
+# 8 pi seats in it. Seat names must be free: a seat already live by name is
+# skipped (its pane stays a shell). Prints the workspace id.
+set -euo pipefail
+
+repo="${SALONX_REPO:-$HOME/Repo/salonx}"
+here="$(cd "$(dirname "$0")" && pwd)"
+profile="$HOME/.pi-pstack/agent"
+sessions="$HOME/.pi-pstack/fleets/salonx/sessions"
+mkdir -p "$sessions"
+
+code=(--model devin/swe-2 --thinking max)
+judge=(--model openai-codex/gpt-6.1-sol --thinking medium)
+
+live() { herdr agent list | jq -e --arg n "$1" '.result.agents[] | select(.name == $n)' >/dev/null; }
+
+split() { # split <pane> <direction> <seat> -> new pane id
+  herdr pane split "$1" --direction "$2" --cwd "$repo" --no-focus \
+    --env PI_CODING_AGENT_DIR="$profile" --env FLEET_FAMILY=pi --env PI_FLEET_ROLE="$3" \
+    | jq -r '.result.pane.pane_id'
+}
+start() { # start <pane> <seat> <role-file> <model-args...>
+  local pane="$1" seat="$2" role="$3"; shift 3
+  live "$seat" && { echo "skip $seat (live)"; return; }
+  herdr pane rename "$pane" "$seat" >/dev/null
+  herdr agent start "$seat" --kind pi --pane "$pane" --timeout 120000 -- \
+    "$@" --name "$seat" --session-dir "$sessions" \
+    --append-system-prompt "$here/roles/common.txt" \
+    --append-system-prompt "$here/roles/$role.txt" >/dev/null
+  # Only Devin-model seats need Devin's session-scoped bypass command.
+  if [[ " $* " == *" devin/"* ]]; then
+    herdr agent prompt "$seat" "/devin mode bypass" >/dev/null
+  fi
+  echo "up $seat $pane"
+}
+
+# fleet-pr-gate allows the FIRST live *pusher* seat; a second one would steal
+# or block the PR-open path. Start pi-pr-pusher only when no other is live.
+other_pusher() { herdr agent list | jq -e '.result.agents[] | select((.name // "") | test("pusher")) | select(.name != "pi-pr-pusher")' >/dev/null; }
+
+read -r ws root < <(herdr workspace create --label "salonx - PI FLEET" --cwd "$repo" --no-focus \
+  --env PI_CODING_AGENT_DIR="$profile" --env FLEET_FAMILY=pi --env PI_FLEET_ROLE=pi-lead \
+  | jq -r '"\(.result.workspace.workspace_id) \(.result.root_pane.pane_id)"')
+echo "workspace $ws"
+
+# Layout: top row = lead | pr-pusher | prwatcher | reviewer | verifier; bottom row = workers.
+w1="$(split "$root" down pi-worker-1)"
+w2="$(split "$w1" right pi-worker-2)"
+w3="$(split "$w2" right pi-worker-3)"
+pp="$(split "$root" right pi-pr-pusher)"
+pw="$(split "$pp" right pi-prwatcher)"
+rv="$(split "$pw" right pi-reviewer)"
+vf="$(split "$rv" right pi-verifier)"
+
+start "$root" pi-lead      lead      "${judge[@]}"
+start "$rv"   pi-reviewer  reviewer  "${judge[@]}"
+start "$vf"   pi-verifier  verifier  "${judge[@]}"
+if other_pusher; then herdr pane rename "$pp" pi-pr-pusher >/dev/null; echo "hold pi-pr-pusher: another pusher seat is live (pane $pp)"; else start "$pp" pi-pr-pusher pr-pusher "${code[@]}"; fi
+start "$pw"   pi-prwatcher prwatcher "${code[@]}"
+start "$w1"   pi-worker-1  worker    "${code[@]}"
+start "$w2"   pi-worker-2  worker    "${code[@]}"
+start "$w3"   pi-worker-3  worker    "${code[@]}"
