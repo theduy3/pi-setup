@@ -40,6 +40,24 @@ export function formatClock(ts: number): string {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
+const estFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  hour: "numeric",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: true,
+  timeZoneName: "short",
+});
+
+/** Format an absolute time in US Eastern with its zone abbreviation (EST/EDT). */
+export function formatEstClock(ts: number): string {
+  const parts: Record<string, string> = {};
+  for (const part of estFormatter.formatToParts(new Date(ts))) {
+    parts[part.type] = part.value;
+  }
+  return `${parts.hour}:${parts.minute}:${parts.second} ${parts.dayPeriod} ${parts.timeZoneName}`;
+}
+
 /** Format a relative age: "now", "5s ago", "2m ago", "3h ago", "2d ago". */
 export function formatRelative(ts: number, now: number): string {
   const diff = Math.max(0, Math.floor((now - ts) / 1000));
@@ -77,7 +95,9 @@ export function isToolCallMessage(
 
 /** One-line timestamp marker rendered under a message. */
 export function formatTimestampLine(data: TimestampEntryData, now: number): string {
-  return `⏱ ${formatClock(data.timestamp)} (${formatRelative(data.timestamp, now)}) · ${describeKind(data.kind, data.role)}`;
+  const kind = data.kind ?? (data.role === "user" ? "user" : "assistant");
+  const clock = kind === "assistant" ? formatEstClock(data.timestamp) : formatClock(data.timestamp);
+  return `⏱ ${clock} (${formatRelative(data.timestamp, now)}) · ${describeKind(data.kind, data.role)}`;
 }
 
 /**

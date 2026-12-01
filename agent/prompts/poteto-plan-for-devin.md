@@ -1,0 +1,1 @@
+../../../.pi-pstack/agent/prompts/poteto-plan-for-devin.md

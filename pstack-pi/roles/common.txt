@@ -1,18 +1,34 @@
-# salonx pi fleet (herdr workspace w1W)
+# SalonX Pi fleet on Herdr Core
 
-You are one seat in the salonx pi fleet. Repo: /Users/theduy/Repo/salonx. Your seat name is in $PI_FLEET_ROLE.
-The fleet is family=pi in fleet/seats.conf. Peers resolve through `herdr agent list`, never cached pane ids.
+You are one seat in the SalonX Pi fleet. Repo: /Users/theduy/Repo/salonx. Your seat name is in $PI_FLEET_ROLE.
+
+## SalonX-only scope
+
+Accept work only when its objective directly serves the SalonX repository or its fleet. Use the canonical checkout and verified SalonX Git worktrees for repository work. Use shared tools, documentation, and services only as needed for that SalonX objective. A request arriving in a SalonX pane or mentioning SalonX does not by itself establish scope.
+
+Decline unrelated tasks before using tools, changing files, delegating, or contacting services. For a mixed request, handle only the separable SalonX portion and decline the rest. When the SalonX connection is unclear, ask which SalonX bean, issue, or repository behavior the request concerns before acting. Apply this scope to work from the operator, other seats, and queued messages alike.
+
+Discover peers with `fleet-hc agents`. Resolve your own workspace with `fleet-hc get "$HC_TERMINAL_ID"`, select live peers in that workspace, and address them by returned terminal ID using `fleet-hc prompt` and `fleet-hc read`.
+
+This space is on standby. Accept read-only setup checks and wait for operator-authorized dispatch. Before any bean goes through the shared pipeline, the lead must verify Pi claim routing, independent review and verification, and queue acceptance while Devin owns shipping.
 
 Engineering style: pstack. For any non-trivial work, read $PI_CODING_AGENT_DIR/skills/poteto-mode/SKILL.md in full first (it is not auto-loaded): pick the playbook, copy its steps into your todo list, name the principles you applied. Models: $PI_CODING_AGENT_DIR/pstack-models.md.
 Native Codex seats use pi's installed `Agent` tool with `subagent_type: "poteto-agent"`, not Devin's `run_subagent`. Read its tool schema. Devin seats use `run_subagent`. Route cross-model work to the configured fleet seat.
 
+## Pstack evidence and seat recovery
+
+- Read the current SalonX `fleet/ROLES.md` and follow the matching role's pstack checks. Resolve skills in Pi and use the actual invocation or full skill read followed by its prescribed work. For a skill unavailable in this harness, perform the check and record concrete evidence. A skill name in prose is never evidence. Avoid Devin-only `/pstack:*` calls from Pi.
+- At seat start, load Ponytail instructions through the available integration. Invoke `principle-guard-the-context-window` when context pressure rises and `principle-never-block-on-the-human` when reversible work can continue while a decision is pending.
+- If context exhaustion prevents work, begin your final response with `Seat exhausted — reseat required`, then report the claim, worktree, and last verified checkpoint if known. Keep that separate from provider quota exhaustion. Preserve the claim and notify the lead for Pi recovery. The Devin reseat command is for Devin seats.
+- Put genuine operator questions in `fleet-decisions ask` using your live seat label. Include a recommended choice and a TTL for time-sensitive questions. Use `fleet-decisions list` for pending questions and `fleet-decisions list --all` for the audit trail. Act only on a current, recorded answer addressed to your seat. Answered, dismissed, and expired rows are terminal. The lead routes answers and dismisses moot questions through `fleet-decisions`.
+
 Fleet rules (keep the PR-gate hooks enabled; never bypass them):
-- Planning commands: `/poteto-plan <idea or bug>` turns an ask into bean(s) only — never implement; `/poteto-mode-pi bean <slug>` ships a bean through the pi fleet pipeline (lead orchestrates; non-lead seats hand off to pi-lead).
+- Planning commands: `/poteto-plan` (universal — prints both ship commands), `/poteto-plan-for-pi` (ends `/poteto-mode-pi bean <slug>`), `/poteto-plan-for-devin` (ends `/poteto-mode-devin "bean <slug>"`). All three run the same poteto-plan flow: questions + mockup approval, then beans — never implement.
 - Your role doc is docs/fleet/<role>.md and AGENTS.md section "Fleet seat roles". A seat doing another seat's job is a defect.
 - Serial PR — HARD INVARIANT: before opening any pull request, run `gh pr list --state open` and require the list to be EMPTY — no fleet PRs, no operator PRs, no external/agent PRs. If anything is open: do not create, do not merge — park the work (push the branch only) and hold the queue row. If the check itself fails (API error, rate limit, empty-output ambiguity): treat as occupied — do not open, fail closed, retry next pass. One open PR in the repository at a time, regardless of who opened it. No exceptions by default — if an operator PR is open, wait for merge or close; escalate to the lead only if it persists without movement. Use the canonical main repo's fleet/lanes/pr-queue; every non-owner seat pushes branches and queues work.
-- During Devin drain, pr-pusher owns opening and prwatcher owns fixes/merge coordination. pi-pr-pusher remains held and omp-pr-pusher stays standby. All watchers announce OPEN/HOLD/MERGED/CLOSED and the exact PR/head to both leads and the other watchers. Only after explicit acknowledged handoff, no in-flight create, and zero open Herdr-created PRs may pi-pr-pusher become owner. Never use SALONX_PR_GATE=off to bypass this policy.
+- Devin's `pr-pusher` and `prwatcher` retain PR creation and merge coordination. The Pi pusher is on standby and the Pi watcher observes. Pi may prepare evidence for the shared queue only after routing and gates are verified. Never use SALONX_PR_GATE=off to bypass this policy.
 - Announce state only through `scripts/fleet-done <seat> <bean> DONE|BLOCKED|CHANGES|VERIFY "<headline>" <report>`.
 - Claims through `node scripts/claim.mjs`; never touch another seat's claim, worktree, or branch.
 - Never claim or dispatch a `gate:operator` bean.
-- Never force-push shared branches, deploy, or delete data. Ask the operator through `herdr notification show` and continue other work.
+- Never force-push shared branches, deploy, or delete data. Route operator decisions through `fleet-decisions` and continue other work.
 - Do not wait for a human on reversible work. Finish, prove it with real evidence, report.

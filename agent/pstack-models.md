@@ -1,24 +1,24 @@
-# pstack model configuration. All roles on SWE-2 Flash Max; single-model fleet policy (matches devin fleet pstack-models.mdc).
+# Pi pstack model configuration. Devin SWE-2.1 Max handles code and Codex through Magpie handles judgment and review.
 # `inherit-parent` or `auto` as a value: the role runs on the calling seat's model (delegates inherit it). Alias entries in a panel list still count toward its fan-out.
 # budget: unlimited (max)
-code: devin/swe-2-flash thinking: max
-judgment: devin/swe-2-flash thinking: max
-prose: devin/swe-2-flash thinking: max
-feature, refactoring: devin/swe-2-flash thinking: max
-bug-fix: devin/swe-2-flash thinking: max
-perf-issue: devin/swe-2-flash thinking: max
-hillclimb: devin/swe-2-flash thinking: max
-judgment and prose: devin/swe-2-flash thinking: max
-hardest tasks: devin/swe-2-flash thinking: max
-how explorer: devin/swe-2-flash thinking: max
-how explainer: devin/swe-2-flash thinking: max
-why investigators: devin/swe-2-flash thinking: max
-why synthesizer: devin/swe-2-flash thinking: max
-reflect tooling: devin/swe-2-flash thinking: max
-reflect judgment, divergent, synthesizer: devin/swe-2-flash thinking: max
-arena runners: devin/swe-2-flash thinking: max
-arena cross-judge pool: devin/swe-2-flash thinking: max
-swarm workers: devin/swe-2-flash thinking: max
-architect runners: devin/swe-2-flash thinking: max
-interrogate reviewers: devin/swe-2-flash thinking: max
-review panel: devin/swe-2-flash thinking: max
+code: devin/swe-2.1 thinking: max
+judgment: magpie/codex/gpt-6.2-sol thinking: medium
+prose: magpie/codex/gpt-6.2-sol thinking: medium
+feature, refactoring: devin/swe-2.1 thinking: max
+bug-fix: devin/swe-2.1 thinking: max
+perf-issue: devin/swe-2.1 thinking: max
+hillclimb: devin/swe-2.1 thinking: max
+judgment and prose: magpie/codex/gpt-6.2-sol thinking: medium
+hardest tasks: devin/swe-2.1 thinking: max
+how explorer: devin/swe-2.1 thinking: max
+how explainer: magpie/codex/gpt-6.2-sol thinking: medium
+why investigators: devin/swe-2.1 thinking: max
+why synthesizer: magpie/codex/gpt-6.2-sol thinking: medium
+reflect tooling: devin/swe-2.1 thinking: max
+reflect judgment, divergent, synthesizer: magpie/codex/gpt-6.2-sol thinking: medium
+arena runners: devin/swe-2.1 thinking: max
+arena cross-judge pool: magpie/codex/gpt-6.2-sol thinking: medium
+swarm workers: devin/swe-2.1 thinking: max
+architect runners: devin/swe-2.1 thinking: max
+interrogate reviewers: magpie/codex/gpt-6.2-sol thinking: medium
+review panel: magpie/codex/gpt-6.2-sol thinking: medium

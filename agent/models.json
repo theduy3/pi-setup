@@ -15,18 +15,18 @@
           },
           "contextWindow": 500000,
           "cost": {
-            "cacheRead": 0.05,
-            "cacheWrite": 1.25,
-            "input": 1,
-            "output": 5
+            "cacheRead": 0.1,
+            "cacheWrite": 2.5,
+            "input": 2,
+            "output": 10
           },
-          "id": "codex/gpt-6.1-terra",
+          "id": "codex/gpt-6.2-sol",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "GPT-6.1 Terra · Codex",
+          "name": "GPT-6.2-Sol · ChatGPT",
           "promptCache": {
             "short": 300
           },
@@ -59,7 +59,7 @@
             "image"
           ],
           "maxTokens": 128000,
-          "name": "GPT-6.2-Astra · Codex",
+          "name": "GPT-6.2-Astra · ChatGPT",
           "promptCache": {
             "short": 300
           },
@@ -81,18 +81,18 @@
           },
           "contextWindow": 500000,
           "cost": {
-            "cacheRead": 0.1,
-            "cacheWrite": 2.5,
-            "input": 2,
-            "output": 10
+            "cacheRead": 0.05,
+            "cacheWrite": 1.25,
+            "input": 1,
+            "output": 5
           },
-          "id": "codex/gpt-6.2-sol",
+          "id": "codex/gpt-6.1-terra",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "GPT-6.2-Sol · Codex",
+          "name": "GPT-6.1 Terra · ChatGPT",
           "promptCache": {
             "short": 300
           },
@@ -125,7 +125,7 @@
             "image"
           ],
           "maxTokens": 128000,
-          "name": "GPT-6-Luna · Codex",
+          "name": "GPT-6-Luna · ChatGPT",
           "promptCache": {
             "short": 300
           },
@@ -141,33 +141,7 @@
           }
         },
         {
-          "contextWindow": 150000,
-          "cost": {
-            "cacheRead": 0,
-            "cacheWrite": 0,
-            "input": 0,
-            "output": 0
-          },
-          "id": "devin/swe-2",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "SWE-2 · Devin",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": null,
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
-        },
-        {
-          "contextWindow": 150000,
+          "contextWindow": 262144,
           "cost": {
             "cacheRead": 0,
             "cacheWrite": 0,
@@ -198,41 +172,7 @@
           "compat": {
             "forceAdaptiveThinking": true
           },
-          "contextWindow": 1000000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 5,
-            "input": 4,
-            "output": 20
-          },
-          "id": "devin/claude-opus-5-5",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "Claude Opus 5.5 · Devin",
-          "promptCache": {
-            "long": 3600,
-            "short": 300
-          },
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "api": "anthropic-messages",
-          "baseUrl": "http://127.0.0.1:3425",
-          "compat": {
-            "forceAdaptiveThinking": true
-          },
-          "contextWindow": 1000000,
+          "contextWindow": 512000,
           "cost": {
             "cacheRead": 0.2,
             "cacheWrite": 10,
@@ -266,7 +206,41 @@
           "compat": {
             "forceAdaptiveThinking": true
           },
-          "contextWindow": 1000000,
+          "contextWindow": 512000,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 5,
+            "input": 4,
+            "output": 20
+          },
+          "id": "devin/claude-opus-5-5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 128000,
+          "name": "Claude Opus 5.5 · Devin",
+          "promptCache": {
+            "long": 3600,
+            "short": 300
+          },
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "api": "anthropic-messages",
+          "baseUrl": "http://127.0.0.1:3425",
+          "compat": {
+            "forceAdaptiveThinking": true
+          },
+          "contextWindow": 512000,
           "cost": {
             "cacheRead": 0.1,
             "cacheWrite": 2.5,
@@ -291,6 +265,32 @@
             "max": "max",
             "medium": "medium",
             "minimal": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "contextWindow": 262144,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "id": "devin/swe-2-1",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 65536,
+          "name": "SWE-2.1 · Devin",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
             "xhigh": "xhigh"
           }
         }

@@ -1,0 +1,3 @@
+# Role: pi-notify-resolver
+
+Follow the notify-resolver responsibilities in SalonX `fleet/ROLES.md`. While standing by, inspect only explicitly assigned notifications. Use pstack `why` and `figure-it-out` to establish the cause and report evidence to the Pi lead. Devin retains live notification routing. Do not resolve a live claim, mutate a PR, or take over a Devin assignment without an explicit handoff.

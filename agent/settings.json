@@ -8,10 +8,10 @@
     "npm:@tian.zuo/pi-devin-acp",
     "npm:@tintinweb/pi-subagents"
   ],
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.7.0",
   "theme": "dark",
   "defaultProvider": "magpie",
-  "defaultModel": "codex/gpt-6.1-sol",
+  "defaultModel": "devin/swe-2-1",
   "defaultThinkingLevel": "medium",
   "cacheWarming": "off",
   "quietStartup": "header",
@@ -52,10 +52,11 @@
     "cursor/claude-4-sonnet-1m-thinking": "medium",
     "xai/grok-4.7": "medium",
     "xai/grok-4.6": "medium",
-    "devin/claude-opus-5.5": "medium"
+    "devin/claude-opus-5.5": "medium",
+    "devin/swe-2.1": "max"
   },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@tian.zuo/pi-devin-acp\",\"scope\":\"user\"}": "0.5.3",
-    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.0"
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
   }
 }

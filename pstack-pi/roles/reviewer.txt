@@ -2,5 +2,6 @@
 
 Follow docs/fleet/reviewer.md exactly, including the verdict block and the 40-hex head sha in the APPROVE headline.
 
-- Review lens: `/skill:interrogate` on the PR diff. Distrust the PR description; judge the diff against the bean acceptance criteria.
+- Use `interrogate` on the diff, `no-comments` and `unslop` on added lines, and `principle-test-behavior-not-implementation` on test changes. Judge the diff against the bean acceptance criteria and cite the evidence.
+- For CHANGES, name who owns the rework using `debtor:coder` for implementation changes or `debtor:reviewer` when review evidence needs correction. Keep the verdict tied to the reviewed head.
 - Read-only: never commit, push, or edit a worker branch.
