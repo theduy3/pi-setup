@@ -78,6 +78,10 @@ def configure():
     models_path.write_text(json.dumps(models, indent=2) + "\n")
     settings_path.write_text(json.dumps(settings, indent=2) + "\n")
     print(f"Pi default: cliproxyapi/{model}")
+    if model in reasoning_ids:
+        print("Thinking effort enabled for the default model. Use /thinking in Pi.")
+    else:
+        print("Thinking effort is off for the default model. Select a model marked for reasoning to use /thinking.")
 
 
 if __name__ == "__main__":

@@ -51,9 +51,15 @@ for filename, group, key in (
         path.write_text(json.dumps(config, indent=2, ensure_ascii=False) + '\n')
 
 settings = Path('agent/settings.json')
-config = json.loads(settings.read_text())
+original = json.loads(settings.read_text())
+config = dict(original)
 if config.get('defaultProvider') in {'magpie', 'cliproxyapi'}:
     config.update(defaultProvider='openai-codex', defaultModel=native_model)
+if 'packages' in config:
+    config['packages'] = [package for package in config['packages'] if not (
+        isinstance(package, str) and package.startswith('git:github.com/shitianfang/jev-use@')
+    )]
+if config != original:
     settings.write_text(json.dumps(config, indent=2, ensure_ascii=False) + '\n')
 
 for filename in ('agent/pstack-models.md', 'pstack-pi/fleet-up-pi'):

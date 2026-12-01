@@ -4,7 +4,6 @@
     "!**/subagents-pi/**"
   ],
   "packages": [
-    "git:github.com/shitianfang/jev-use@541c86caabf1eeb0af929256649d460f2708cb42",
     "npm:@tian.zuo/pi-devin-acp",
     "npm:@tintinweb/pi-subagents"
   ],

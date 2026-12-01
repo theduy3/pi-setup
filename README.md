@@ -131,7 +131,13 @@ If the profile is already restored and the helper is missing, run this block to 
 )
 ```
 
-For later retries, run `"$HOME/.pi/agent/bin/setup-cliproxyapi"`. When prompted, enter the numbers of the models that accept the OpenAI `reasoning_effort` field through your proxy. In Pi, select one of those models and use `/thinking` or `Shift+Tab` to change its effort. If you installed the helper before this prompt was added, use the block above to fetch the current version.
+For later retries, run `"$HOME/.pi/agent/bin/setup-cliproxyapi"`. Enter the numbers of the models that accept the OpenAI `reasoning_effort` field through your proxy. Include the number you chose as the default if you want to use thinking on startup. The helper reports whether thinking is enabled for that model. Start a fresh Pi session, select a marked `cliproxyapi` model with `/model`, and use `/thinking` or `Shift+Tab`. A resumed session may reopen a different model. Use the block above to update an older copy of the helper.
+
+If an earlier restore keeps trying to build Jev and reports `TS2688`, remove the old package entry from that profile:
+
+```sh
+"$HOME/.pi/agent/bin/pi" remove 'git:github.com/shitianfang/jev-use@541c86caabf1eeb0af929256649d460f2708cb42'
+```
 
 The restore drops saved loopback providers before adding your CLIProxyAPI provider. It skips MCP servers whose commands are missing and the native Caveman extension. Install native `fd` and `rg` through your package manager. Restore external skills and prompts from `~/.agents/skills`, `~/.pi-pstack`, and `~/.claude` separately.
 
