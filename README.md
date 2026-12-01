@@ -31,25 +31,39 @@ Backup of my [Pi coding agent](https://github.com/earendil-works/pi) configurati
 
 ## Restore on a new computer
 
-Install Git, rsync, Python 3, and Node.js 22.19 or newer. Make sure Git can access this GitHub repository. Run this block from the directory where you want to keep the backup checkout.
+Install Git, rsync, Python 3, and Node.js 22.19 or newer. Make sure Git can access this GitHub repository. Run this block as the user who will run Pi, from a directory without an existing `pi-setup` checkout.
+
+If this computer already has a Pi profile, quit Pi and move the profile aside first. This keeps its provider credentials, sessions, and any old managed install available for recovery.
+
+```sh
+mv "$HOME/.pi" "$HOME/.pi.backup-$(date +%Y%m%d-%H%M%S)"
+```
 
 ```sh
 bash <<'RESTORE_PI'
 set -euo pipefail
+if [ -e "$HOME/.pi/agent" ]; then
+  printf '%s\n' 'Move the existing ~/.pi profile aside before restoring.' >&2
+  exit 1
+fi
 git clone https://github.com/theduy3/pi-setup.git
 cd pi-setup
 
 mkdir -p "$HOME/.pi" "$HOME/Repo/pstack-pi"
-rsync -a agent/ "$HOME/.pi/agent/"
+rsync -a --exclude '/bin/pi' --exclude '/bin/fd' --exclude '/bin/rg' \
+  --exclude '/extensions/caveman-native.js' agent/ "$HOME/.pi/agent/"
 rsync -a fleets/ "$HOME/.pi/fleets/"
 rsync -a devin-acp/ "$HOME/.pi/devin-acp/"
 rsync -a pstack-pi/ "$HOME/Repo/pstack-pi/"
 cp config.json "$HOME/.pi/config.json"
 
-# Rebase home-directory paths in the restored links and configuration.
+# Rebase home paths and enable MCP servers whose executables are installed.
 python3 - <<'PY'
+import json
 import os
+import shutil
 from pathlib import Path
+from urllib.parse import urlparse
 
 home = Path.home()
 old_home = '/Users/theduy/'
@@ -66,13 +80,38 @@ for root in (pi / 'agent', pi / 'fleets', pi / 'devin-acp', home / 'Repo/pstack-
                     link.symlink_to(home / target[len(old_home):])
 for config in (pi / 'config.json', pi / 'agent/settings.json', pi / 'agent/mcp.json'):
     config.write_text(config.read_text().replace(old_home, f'{home}/'))
+
+mcp_path = pi / 'agent/mcp.json'
+mcp = json.loads(mcp_path.read_text())
+mcp['mcpServers'] = {
+    name: server for name, server in mcp['mcpServers'].items()
+    if not server.get('command') or shutil.which(server['command'])
+}
+mcp_path.write_text(json.dumps(mcp, indent=2) + '\n')
+
+models_path = pi / 'agent/models.json'
+models = json.loads(models_path.read_text())
+models['providers'] = {
+    name: provider for name, provider in models['providers'].items()
+    if urlparse(provider.get('baseUrl', '')).hostname not in {'localhost', '127.0.0.1', '::1'}
+}
+models_path.write_text(json.dumps(models, indent=2) + '\n')
 PY
 
-npm install --global --ignore-scripts @earendil-works/pi-coding-agent@1.7.0
-pi --version
+npm install --global --prefix "$HOME/.local" --ignore-scripts @earendil-works/pi-coding-agent@1.7.0
+ln -s "$HOME/.local/bin/pi" "$HOME/.pi/agent/bin/pi"
+"$HOME/.local/bin/pi" --version
 RESTORE_PI
 ```
 
-Start `pi` and run `/login` for each provider you use. Restore external skills and prompts from `~/.agents/skills`, `~/.pi-pstack`, and `~/.claude` separately. Install the MCP servers and local model proxies referenced by your configuration if you use them. The backed-up `fd` and `rg` binaries are for Apple Silicon macOS. On other systems, install native copies and use those on your PATH. The SalonX fleet also needs its own checkout and Herdr fleet tooling.
+Start the restored Pi explicitly so an older launcher on `PATH` cannot take precedence. Inside Pi, run `/login` and select **OpenAI Codex (ChatGPT)**. Choose `openai-codex/gpt-6.1-sol` for a first test.
 
-Run the block against a fresh profile. The copy commands overwrite matching files in an existing profile.
+```sh
+"$HOME/.local/bin/pi" --model openai-codex/gpt-6.1-sol
+```
+
+The restore skips loopback model proxies, MCP servers whose commands are missing, and the native Caveman extension. Install any of those tools you use on the new machine before adding them to the restored profile. Install native `fd` and `rg` through your package manager. Restore external skills and prompts from `~/.agents/skills`, `~/.pi-pstack`, and `~/.claude` separately.
+
+If Pi reports `401 invalid_api_key` with a `cpa-` key, check whether the launch environment sets `OPENAI_API_KEY` for a local proxy. To test native Codex with that variable removed for this process, run `env -u OPENAI_API_KEY "$HOME/.local/bin/pi" --model openai-codex/gpt-6.1-sol` and sign in with `/login`.
+
+To use Devin models such as `swe-2.1`, install the Devin CLI, confirm `devin models list` works, and sign in with `devin auth login` if needed. The SalonX fleet also needs its own checkout and Herdr fleet tooling.
