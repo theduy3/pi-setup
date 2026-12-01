@@ -1,7 +1,6 @@
 import { type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-// Devin's OpenAI-compatible endpoint (server.codeium.com/devin/v1, reached
-// through magpie or directly) rejects any tool schema where a string node
+// Devin's OpenAI-compatible endpoint (server.codeium.com/devin/v1) rejects any tool schema where a string node
 // combines `pattern` with `minLength` or `maxLength` — even a trivial regex.
 // Pi validates tool arguments against the registered schema itself, so
 // dropping `pattern` from the provider payload loses no enforcement; the

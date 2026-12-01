@@ -1,17 +1,5 @@
 {
   "mcpServers": {
-    "magpie-artifacts": {
-      "command": "/Applications/magpie.app/Contents/MacOS/magpie",
-      "args": [
-        "mcp",
-        "artifacts"
-      ],
-      "toolExposure": {
-        "artifact_data": "direct",
-        "artifact_guide": "direct",
-        "publish_artifact": "direct"
-      }
-    },
     "codegraph": {
       "command": "/Users/theduy/.local/bin/codegraph",
       "args": [

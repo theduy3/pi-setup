@@ -14,12 +14,17 @@ EXCLUDES=(
   --exclude 'node_modules/'
   --exclude '.git/'
   --exclude '.DS_Store'
-  --exclude '*.log'
+  --exclude '*.log*'
   --exclude '*.db'
+  --exclude '*.db-*'
+  --exclude '.code-review-graph/'
+  --exclude 'crashes.json'
+  --exclude 'provider-failover-state.json'
+  --exclude '*magpie*'
   --exclude 'install/'
 )
 
-rsync -a --delete "${EXCLUDES[@]}" ~/.pi/agent/ ./agent/
+rsync -a --delete --delete-excluded "${EXCLUDES[@]}" ~/.pi/agent/ ./agent/
 rsync -a --delete "${EXCLUDES[@]}" ~/.pi/fleets/ ./fleets/
 rsync -a --delete "${EXCLUDES[@]}" ~/.pi/devin-acp/ ./devin-acp/
 rsync -a ~/.pi/config.json ./config.json 2>/dev/null || true
@@ -28,7 +33,52 @@ rsync -a ~/.pi/config.json ./config.json 2>/dev/null || true
 # contracts live there and ~/.pi/agent/skills symlinks into it.
 rsync -a --delete "${EXCLUDES[@]}" ~/Repo/pstack-pi/ ./pstack-pi/
 
+# Keep the restored profile usable on machines without the local model proxy.
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+
+native_model = 'gpt-6.1-sol'
+for filename, group, key in (
+    ('agent/models.json', 'providers', 'magpie'),
+    ('agent/mcp.json', 'mcpServers', 'magpie-artifacts'),
+):
+    path = Path(filename)
+    config = json.loads(path.read_text())
+    if key in config[group]:
+        del config[group][key]
+        path.write_text(json.dumps(config, indent=2, ensure_ascii=False) + '\n')
+
+settings = Path('agent/settings.json')
+config = json.loads(settings.read_text())
+if config.get('defaultProvider') == 'magpie':
+    config.update(defaultProvider='openai-codex', defaultModel=native_model)
+    settings.write_text(json.dumps(config, indent=2, ensure_ascii=False) + '\n')
+
+for filename in ('agent/pstack-models.md', 'pstack-pi/fleet-up-pi'):
+    path = Path(filename)
+    source = path.read_text()
+    updated = source.replace('magpie/codex/gpt-6.2-sol', f'openai-codex/{native_model}')
+    updated = updated.replace('Codex through Magpie', 'native Codex')
+    if updated != source:
+        path.write_text(updated)
+
+for filename, old, new in (
+    ('pstack-pi/README.md', 'use Codex through Magpie', 'use native Codex'),
+    ('agent/extensions/devin-schema-fix.ts', 'endpoint (server.codeium.com/devin/v1, reached\n// through magpie or directly)', 'endpoint (server.codeium.com/devin/v1)'),
+):
+    path = Path(filename)
+    source = path.read_text()
+    updated = source.replace(old, new)
+    if updated != source:
+        path.write_text(updated)
+PYTHON
+
 git add -A
+if git grep --cached -il magpie -- agent fleets devin-acp pstack-pi config.json; then
+  echo 'sync: remove remaining machine-local provider references before pushing' >&2
+  exit 1
+fi
 if git diff --cached --quiet; then
   echo "sync: nothing changed"
   exit 0

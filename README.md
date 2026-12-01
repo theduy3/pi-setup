@@ -14,6 +14,7 @@ Backup of my [Pi coding agent](https://github.com/earendil-works/pi) configurati
 
 ## Excluded (on purpose)
 
+- Magpie is local to the source computer. Sync omits its extension, provider, MCP entry, and local snapshots. The restored profile and fleet review seats use native Codex.
 - `agent/auth.json*` — credentials and backups. Never committed.
 - `*oauth*.json` — OAuth token dumps. Never committed.
 - `agent/sessions/`, `fleets/*/sessions/` — session transcripts.

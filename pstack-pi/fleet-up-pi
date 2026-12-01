@@ -33,7 +33,7 @@ def app(command, **arguments):
 
 def seat_args(seat, role):
     model, thinking = (
-        ("magpie/codex/gpt-6.2-sol", "medium")
+        ("openai-codex/gpt-6.1-sol", "medium")
         if role in {"reviewer", "verifier"}
         else ("devin/swe-2.1", "max")
     )
