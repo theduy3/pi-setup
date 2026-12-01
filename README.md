@@ -31,7 +31,7 @@ Backup of my [Pi coding agent](https://github.com/earendil-works/pi) configurati
 
 ## Restore on a new computer
 
-Install Git, rsync, Python 3, and Node.js 22.19 or newer. Make sure Git can access this GitHub repository. Run this block as the user who will run Pi, from a directory without an existing `pi-setup` checkout.
+Install Git, rsync, Python 3, and Node.js 22.19 or newer. Make sure Git can access this GitHub repository. Run this block as the user who will run Pi. The command clones into a temporary directory and removes that copy when it exits.
 
 If this computer already has a Pi profile, quit Pi and move the profile aside first. This keeps its provider credentials, sessions, and any old managed install available for recovery.
 
@@ -46,8 +46,11 @@ if [ -e "$HOME/.pi/agent" ]; then
   printf '%s\n' 'Move the existing ~/.pi profile aside before restoring.' >&2
   exit 1
 fi
-git clone https://github.com/theduy3/pi-setup.git
-cd pi-setup
+cd "$HOME"
+restore_dir=$(mktemp -d "${TMPDIR:-/tmp}/pi-restore.XXXXXXXX")
+trap 'rm -rf -- "$restore_dir"' EXIT
+git clone --depth 1 https://github.com/theduy3/pi-setup.git "$restore_dir/pi-setup"
+cd "$restore_dir/pi-setup"
 
 mkdir -p "$HOME/.pi" "$HOME/Repo/pstack-pi"
 rsync -a --exclude '/bin/pi' --exclude '/bin/fd' --exclude '/bin/rg' \
