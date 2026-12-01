@@ -1,6 +1,6 @@
 # pi-setup
 
-Backup of my [Pi coding agent](https://github.com/earendil-works/pi) setup (`~/.pi`), taken 2026-10-06.
+Backup of my [Pi coding agent](https://github.com/earendil-works/pi) configuration (`~/.pi`).
 
 ## Layout
 
@@ -24,21 +24,54 @@ Backup of my [Pi coding agent](https://github.com/earendil-works/pi) setup (`~/.
 ## Notes
 
 - `agent/skills/` is mostly **symlinks into `~/.agents/skills/`**, plus ~54 absolute links into **`~/Repo/pstack-pi/skills/`** (the pstack suite: poteto-mode, arena, swarm, principle-*, …). Back `~/.agents/skills/` up separately; `pstack-pi/` is backed up in this repo — restore it to `~/Repo/pstack-pi` so the links resolve.
-- Packages recorded in `agent/settings.json` (reinstalled by `pi update` / `pi install`):
-  - `git:github.com/shitianfang/jev-use@541c86caabf1eeb0af929256649d460f2708cb42` (checkout kept under `agent/git/`)
-  - `agent/local-packages/pi-subagents-0.19.0-patched` (patched local package, vendored here)
-  - `npm:@tian.zuo/pi-devin-acp`
-- `agent/npm/package.json` documents npm-installed packages; run `npm install` there to restore `node_modules`.
+- `agent/settings.json` lists the Pi packages the profile loads. `agent/local-packages/` also contains a vendored patched subagent package.
+- Pi installs the packages listed in `agent/settings.json` when it starts.
 - `agent/bin/` holds helper binaries (`fd`, `rg`) used by Pi.
 
-## Restore
+## Restore on a new computer
+
+Install Git, rsync, Python 3, and Node.js 22.19 or newer. Make sure Git can access this GitHub repository. Run this block from the directory where you want to keep the backup checkout.
 
 ```sh
-# review first, then:
-rsync -a agent/ ~/.pi/agent/
-rsync -a fleets/ ~/.pi/fleets/
-rsync -a devin-acp/ ~/.pi/devin-acp/
-rsync -a pstack-pi/ ~/Repo/pstack-pi/   # skills + fleet role contracts
-cd ~/.pi/agent/npm && npm install
-# re-auth: pi auth login / /login per provider
+bash <<'RESTORE_PI'
+set -euo pipefail
+git clone https://github.com/theduy3/pi-setup.git
+cd pi-setup
+
+mkdir -p "$HOME/.pi" "$HOME/Repo/pstack-pi"
+rsync -a agent/ "$HOME/.pi/agent/"
+rsync -a fleets/ "$HOME/.pi/fleets/"
+rsync -a devin-acp/ "$HOME/.pi/devin-acp/"
+rsync -a pstack-pi/ "$HOME/Repo/pstack-pi/"
+cp config.json "$HOME/.pi/config.json"
+
+# Rebase home-directory paths in the restored links and configuration.
+python3 - <<'PY'
+import os
+from pathlib import Path
+
+home = Path.home()
+old_home = '/Users/theduy/'
+pi = home / '.pi'
+for root in (pi / 'agent', pi / 'fleets', pi / 'devin-acp', home / 'Repo/pstack-pi'):
+    for directory, folders, files in os.walk(root, followlinks=False):
+        folders[:] = [name for name in folders if name not in {'.git', 'node_modules'}]
+        for name in folders + files:
+            link = Path(directory) / name
+            if link.is_symlink():
+                target = os.readlink(link)
+                if target.startswith(old_home) and home / target[len(old_home):] != Path(target):
+                    link.unlink()
+                    link.symlink_to(home / target[len(old_home):])
+for config in (pi / 'config.json', pi / 'agent/settings.json', pi / 'agent/mcp.json'):
+    config.write_text(config.read_text().replace(old_home, f'{home}/'))
+PY
+
+npm install --global --ignore-scripts @earendil-works/pi-coding-agent@1.7.0
+pi --version
+RESTORE_PI
 ```
+
+Start `pi` and run `/login` for each provider you use. Restore external skills and prompts from `~/.agents/skills`, `~/.pi-pstack`, and `~/.claude` separately. Install the MCP servers and local model proxies referenced by your configuration if you use them. The backed-up `fd` and `rg` binaries are for Apple Silicon macOS. On other systems, install native copies and use those on your PATH. The SalonX fleet also needs its own checkout and Herdr fleet tooling.
+
+Run the block against a fresh profile. The copy commands overwrite matching files in an existing profile.
