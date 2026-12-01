@@ -52,6 +52,9 @@ trap 'rm -rf -- "$restore_dir"' EXIT
 git clone --depth 1 https://github.com/theduy3/pi-setup.git "$restore_dir/pi-setup"
 cd "$restore_dir/pi-setup"
 
+pi_prefix="$HOME/.local/share/pi-setup"
+npm install --global --prefix "$pi_prefix" --ignore-scripts @earendil-works/pi-coding-agent@1.7.0
+
 mkdir -p "$HOME/.pi" "$HOME/Repo/pstack-pi"
 rsync -a --exclude '/bin/pi' --exclude '/bin/fd' --exclude '/bin/rg' \
   --exclude '/extensions/caveman-native.js' agent/ "$HOME/.pi/agent/"
@@ -101,20 +104,19 @@ models['providers'] = {
 models_path.write_text(json.dumps(models, indent=2) + '\n')
 PY
 
-npm install --global --prefix "$HOME/.local" --ignore-scripts @earendil-works/pi-coding-agent@1.7.0
-ln -s "$HOME/.local/bin/pi" "$HOME/.pi/agent/bin/pi"
-"$HOME/.local/bin/pi" --version
+ln -s "$pi_prefix/bin/pi" "$HOME/.pi/agent/bin/pi"
+"$HOME/.pi/agent/bin/pi" --version
 RESTORE_PI
 ```
 
 Start the restored Pi explicitly so an older launcher on `PATH` cannot take precedence. Inside Pi, run `/login` and select **OpenAI Codex (ChatGPT)**. Choose `openai-codex/gpt-6.1-sol` for a first test.
 
 ```sh
-"$HOME/.local/bin/pi" --model openai-codex/gpt-6.1-sol
+"$HOME/.pi/agent/bin/pi" --model openai-codex/gpt-6.1-sol
 ```
 
 The restore skips loopback model proxies, MCP servers whose commands are missing, and the native Caveman extension. Install any of those tools you use on the new machine before adding them to the restored profile. Install native `fd` and `rg` through your package manager. Restore external skills and prompts from `~/.agents/skills`, `~/.pi-pstack`, and `~/.claude` separately.
 
-If Pi reports `401 invalid_api_key` with a `cpa-` key, check whether the launch environment sets `OPENAI_API_KEY` for a local proxy. To test native Codex with that variable removed for this process, run `env -u OPENAI_API_KEY "$HOME/.local/bin/pi" --model openai-codex/gpt-6.1-sol` and sign in with `/login`.
+If Pi reports `401 invalid_api_key` with a `cpa-` key, check whether the launch environment sets `OPENAI_API_KEY` for a local proxy. To test native Codex with that variable removed for this process, run `env -u OPENAI_API_KEY "$HOME/.pi/agent/bin/pi" --model openai-codex/gpt-6.1-sol` and sign in with `/login`.
 
 To use Devin models such as `swe-2.1`, install the Devin CLI, confirm `devin models list` works, and sign in with `devin auth login` if needed. The SalonX fleet also needs its own checkout and Herdr fleet tooling.
