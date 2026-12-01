@@ -14,7 +14,7 @@ Backup of my [Pi coding agent](https://github.com/earendil-works/pi) configurati
 
 ## Excluded (on purpose)
 
-- Magpie is local to the source computer. Sync omits its extension, provider, MCP entry, and local snapshots. The restored profile and fleet review seats use native Codex.
+- Magpie is local to the source computer. Sync omits its extension, provider, MCP entry, and local snapshots. The restore sets up CLIProxyAPI for interactive Pi sessions. The backed-up fleet launcher uses native Codex for review seats.
 - `agent/auth.json*` — credentials and backups. Never committed.
 - `*oauth*.json` — OAuth token dumps. Never committed.
 - `agent/sessions/`, `fleets/*/sessions/` — session transcripts.
@@ -31,7 +31,7 @@ Backup of my [Pi coding agent](https://github.com/earendil-works/pi) configurati
 
 ## Restore on a new computer
 
-Install Git, rsync, Python 3, and Node.js 22.19 or newer. Make sure Git can access this GitHub repository. Run this block as the user who will run Pi. The command clones into a temporary directory and removes that copy when it exits.
+Install Git, rsync, Python 3, and Node.js 22.19 or newer. Make sure Git can access this GitHub repository and have your running CLIProxyAPI server URL and client key ready. Run this block as the user who will run Pi. The command clones into a temporary directory and removes that copy when it exits.
 
 If this computer already has a Pi profile, quit Pi and move the profile aside first. This keeps its provider credentials, sessions, and any old managed install available for recovery.
 
@@ -106,17 +106,33 @@ PY
 
 ln -s "$pi_prefix/bin/pi" "$HOME/.pi/agent/bin/pi"
 "$HOME/.pi/agent/bin/pi" --version
+install -m 755 setup-cliproxyapi.py "$HOME/.pi/agent/bin/setup-cliproxyapi"
+"$HOME/.pi/agent/bin/setup-cliproxyapi" </dev/tty
 RESTORE_PI
 ```
 
-Start the restored Pi explicitly so an older launcher on `PATH` cannot take precedence. Inside Pi, run `/login` and select **OpenAI Codex (ChatGPT)**. Choose `openai-codex/gpt-6.1-sol` for a first test.
+The setup asks for your proxy base URL, client key, and default model. It verifies the key against `/v1/models` and lets you pick from the models the proxy serves. The default URL is `http://127.0.0.1:3425/v1`. Use your server’s actual port or its HTTPS URL if the proxy runs elsewhere. The key is saved in a private local file excluded from sync. Pi uses the proxy directly without a Devin or OpenAI sign-in.
 
 ```sh
-"$HOME/.pi/agent/bin/pi" --model openai-codex/gpt-6.1-sol
+"$HOME/.pi/agent/bin/pi"
 ```
 
-The restore skips loopback model proxies, MCP servers whose commands are missing, and the native Caveman extension. Install any of those tools you use on the new machine before adding them to the restored profile. Install native `fd` and `rg` through your package manager. Restore external skills and prompts from `~/.agents/skills`, `~/.pi-pstack`, and `~/.claude` separately.
+If the profile is already restored and the helper is missing, run this block to install and run just the proxy setup.
 
-If Pi reports `401 invalid_api_key` with a `cpa-` key, check whether the launch environment sets `OPENAI_API_KEY` for a local proxy. To test native Codex with that variable removed for this process, run `env -u OPENAI_API_KEY "$HOME/.pi/agent/bin/pi" --model openai-codex/gpt-6.1-sol` and sign in with `/login`.
+```sh
+(
+  set -e
+  setup_dir=$(mktemp -d "${TMPDIR:-/tmp}/pi-proxy.XXXXXXXX")
+  trap 'rm -rf -- "$setup_dir"' EXIT
+  git clone --depth 1 https://github.com/theduy3/pi-setup.git "$setup_dir/pi-setup"
+  mkdir -p "$HOME/.pi/agent/bin"
+  install -m 755 "$setup_dir/pi-setup/setup-cliproxyapi.py" "$HOME/.pi/agent/bin/setup-cliproxyapi"
+  "$HOME/.pi/agent/bin/setup-cliproxyapi"
+)
+```
 
-To use Devin models such as `swe-2.1`, install the Devin CLI, confirm `devin models list` works, and sign in with `devin auth login` if needed. The SalonX fleet also needs its own checkout and Herdr fleet tooling.
+For later retries, run `"$HOME/.pi/agent/bin/setup-cliproxyapi"`.
+
+The restore drops saved loopback providers before adding your CLIProxyAPI provider. It skips MCP servers whose commands are missing and the native Caveman extension. Install native `fd` and `rg` through your package manager. Restore external skills and prompts from `~/.agents/skills`, `~/.pi-pstack`, and `~/.claude` separately.
+
+The optional SalonX fleet keeps its own Devin and Codex model assignments and needs its own checkout and Herdr tooling.

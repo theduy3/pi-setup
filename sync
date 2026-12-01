@@ -41,6 +41,7 @@ from pathlib import Path
 native_model = 'gpt-6.1-sol'
 for filename, group, key in (
     ('agent/models.json', 'providers', 'magpie'),
+    ('agent/models.json', 'providers', 'cliproxyapi'),
     ('agent/mcp.json', 'mcpServers', 'magpie-artifacts'),
 ):
     path = Path(filename)
@@ -51,7 +52,7 @@ for filename, group, key in (
 
 settings = Path('agent/settings.json')
 config = json.loads(settings.read_text())
-if config.get('defaultProvider') == 'magpie':
+if config.get('defaultProvider') in {'magpie', 'cliproxyapi'}:
     config.update(defaultProvider='openai-codex', defaultModel=native_model)
     settings.write_text(json.dumps(config, indent=2, ensure_ascii=False) + '\n')
 
