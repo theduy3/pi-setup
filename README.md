@@ -131,7 +131,7 @@ If the profile is already restored and the helper is missing, run this block to 
 )
 ```
 
-For later retries, run `"$HOME/.pi/agent/bin/setup-cliproxyapi"`.
+For later retries, run `"$HOME/.pi/agent/bin/setup-cliproxyapi"`. When prompted, enter the numbers of the models that accept the OpenAI `reasoning_effort` field through your proxy. In Pi, select one of those models and use `/thinking` or `Shift+Tab` to change its effort. If you installed the helper before this prompt was added, use the block above to fetch the current version.
 
 The restore drops saved loopback providers before adding your CLIProxyAPI provider. It skips MCP servers whose commands are missing and the native Caveman extension. Install native `fd` and `rg` through your package manager. Restore external skills and prompts from `~/.agents/skills`, `~/.pi-pstack`, and `~/.claude` separately.
 

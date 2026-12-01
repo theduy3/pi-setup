@@ -51,6 +51,19 @@ def configure():
         raise ValueError("Select a listed model number.")
     model = ids[int(selected) - 1]
 
+    reasoning = input("Models that accept reasoning_effort (comma-separated numbers, Enter for none): ").strip()
+    reasoning_numbers = [number.strip() for number in reasoning.split(",")] if reasoning else []
+    if any(not number.isdecimal() or not 1 <= int(number) <= len(ids) for number in reasoning_numbers):
+        raise ValueError("Enter only listed model numbers, separated by commas.")
+    reasoning_ids = {ids[int(number) - 1] for number in reasoning_numbers}
+    entries = []
+    for model_id in ids:
+        entry = {"id": model_id}
+        if model_id in reasoning_ids:
+            entry["reasoning"] = True
+            entry["compat"] = {"supportsReasoningEffort": True, "thinkingFormat": "openai"}
+        entries.append(entry)
+
     # The sync script excludes auth.json* files. mkstemp creates this one with mode 0600.
     with tempfile.NamedTemporaryFile(mode="w", dir=agent, prefix="auth.json.", delete=False) as secret:
         secret.write(key + "\n")
@@ -59,7 +72,7 @@ def configure():
         "baseUrl": base_url,
         "api": "openai-completions",
         "apiKey": '!cat "$HOME/.pi/agent/auth.json.cliproxyapi-key"',
-        "models": [{"id": model_id} for model_id in ids],
+        "models": entries,
     }
     settings.update(defaultProvider="cliproxyapi", defaultModel=model)
     models_path.write_text(json.dumps(models, indent=2) + "\n")
